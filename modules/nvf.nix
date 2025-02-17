@@ -27,9 +27,14 @@ in {
         git.gitsigns.enable = true;
 
         binds.whichKey.enable = true;
+
+        ui.colorizer.enable = true;
+        mini.icons.enable = true;
+
         debugger = {
           nvim-dap.enable = true;
         };
+
         languages = {
           enableLSP = true;
           enableFormat = true;

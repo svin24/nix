@@ -19,6 +19,7 @@
     #../../modules/virt-manager.nix
     #../../modules/virtualbox.nix
     ../../modules/nvf.nix
+    ../../modules/fonts.nix
     inputs.home-manager.nixosModules.default
   ];
 
