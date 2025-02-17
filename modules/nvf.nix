@@ -17,10 +17,12 @@
 
         languages = {
           enableLSP = true;
+          enableFormat = true;
+          enableDAP = true;
+          enableExtraDiagnostics = true;
           enableTreesitter = true;
 
           nix.enable = true;
-          nix.format.enable = true;
           ts.enable = true;
           rust.enable = true;
         };

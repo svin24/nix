@@ -1,5 +1,8 @@
-{ config, pkgs, ...}:
 {
+  config,
+  pkgs,
+  ...
+}: {
   environment.systemPackages = with pkgs; [
     # General
     fastfetch
@@ -20,10 +23,9 @@
     haruna
     nextcloud-client
 
-    # programming #MORE LIKE LEARN HOW TO USE COOL SHIT LIKE FLAKES
-    #zig
-    #go
-    #gopls
-
+    # used by neovim
+    wl-clipboard
+    gcc
+    ripgrep
   ];
 }
