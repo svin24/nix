@@ -17,11 +17,7 @@
       pkgs = nixpkgs.legacyPackages.${system};
     in
     {
-      packages.system.default = 
-      (nvf.lib.neovimConfiguration{
-	pkgs = pkgs;
-	modules = [ ./nvf.nix ];
-      }).neovim;
+      
       # HP-x360
       nixosConfigurations = {
         hpx360 = nixpkgs.lib.nixosSystem {

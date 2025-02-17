@@ -1,28 +1,32 @@
-{ config, pkgs, inputs ,... }:
-
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ../../modules/kde.nix
-      #../../modules/gnome.nix
-      #../../modules/office.nix
-      #../../modules/podman.nix
-      #../../modules/waydroid.nix
-      ../../modules/nix-ld.nix
-      ../../modules/syspkg.nix
-      #../../modules/java.nix
-      ../../modules/games.nix
-      #../../modules/virt-manager.nix
-      #../../modules/virtualbox.nix
-      inputs.home-manager.nixosModules.default
-    ];
+  config,
+  pkgs,
+  inputs,
+  ...
+}: {
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ../../modules/kde.nix
+    #../../modules/gnome.nix
+    #../../modules/office.nix
+    #../../modules/podman.nix
+    #../../modules/waydroid.nix
+    ../../modules/nix-ld.nix
+    ../../modules/syspkg.nix
+    #../../modules/java.nix
+    ../../modules/games.nix
+    #../../modules/virt-manager.nix
+    #../../modules/virtualbox.nix
+    ../../modules/nvf.nix
+    inputs.home-manager.nixosModules.default
+  ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = ["nix-command" "flakes"];
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.grub.device="nodev";
+  boot.loader.grub.device = "nodev";
   networking.hostName = "holox360";
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   zramSwap.enable = true;
@@ -52,7 +56,7 @@
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
- 
+
   # services.flatpak.enable = true;
   # Configure keymap in X11
   services.xserver = {
@@ -66,7 +70,7 @@
     xterm
   ];
   programs.nano.enable = true;
-  
+
   # programs.neovim = {
   #   enable = true;
   #   vimAlias = true;
@@ -76,7 +80,7 @@
   # SERVICES
   services.printing.enable = true;
   services.pulseaudio.enable = false;
-  
+
   # BLUETOOTH
   hardware.bluetooth = {
     enable = true;
@@ -103,23 +107,33 @@
   users.users.john = {
     isNormalUser = true;
     description = "John Iliopoulos";
-    extraGroups = [ "networkmanager" "wheel" "video" "audio" "input" "libvirtd" ];
-    subUidRanges = [{ startUid = 100000; count = 65536; }]; 
-    subGidRanges = [{ startGid = 100000; count = 65536; }];
+    extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd"];
+    subUidRanges = [
+      {
+        startUid = 100000;
+        count = 65536;
+      }
+    ];
+    subGidRanges = [
+      {
+        startGid = 100000;
+        count = 65536;
+      }
+    ];
     packages = with pkgs; [
     ];
   };
 
   # Home manager
   home-manager = {
-   extraSpecialArgs = {inherit inputs;};
-   users = {
+    extraSpecialArgs = {inherit inputs;};
+    users = {
       "john" = import ./home.nix;
-   };
+    };
   };
 
   environment.shellAliases = {
-  	#vim = "nvim";
+    #vim = "nvim";
   };
 
   environment.sessionVariables = {
@@ -135,14 +149,17 @@
   #   pinentryPackage="qt";
   # };
 
-  security.sudo.extraRules= [
-  {  users = [ "john" ];
-    commands = [
-       { command = "ALL" ;
-         options= [ "NOPASSWD" ]; # "SETENV" # Adding the following could be a good idea
-      }
-    ];
-  }];
+  security.sudo.extraRules = [
+    {
+      users = ["john"];
+      commands = [
+        {
+          command = "ALL";
+          options = ["NOPASSWD"]; # "SETENV" # Adding the following could be a good idea
+        }
+      ];
+    }
+  ];
 
   # AUTO UPDATES
   system.autoUpgrade = {
@@ -155,10 +172,10 @@
     ];
     dates = "daily";
     randomizedDelaySec = "45min";
-  }; 
+  };
   # AUTO CLEANUP
   nix.optimise.automatic = true;
-  nix.optimise.dates = [ "weekly" ];
+  nix.optimise.dates = ["weekly"];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
@@ -167,6 +184,4 @@
   # networking.firewall.enable = false;
 
   system.stateVersion = "24.11"; # Did you read the comment?
-
-
 }
