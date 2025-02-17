@@ -26,10 +26,11 @@ in {
         formatter.conform-nvim.enable = true;
         git.gitsigns.enable = true;
 
-        binds.whichKey.enable = true;
-
+        binds.whichKey = {
+          enable = true;
+          setupOpts = {icons.mappings = false;};
+        };
         ui.colorizer.enable = true;
-        mini.icons.enable = true;
 
         debugger = {
           nvim-dap.enable = true;
