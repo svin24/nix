@@ -14,6 +14,8 @@
     direnv
     toybox
     busybox
+    tmux
+    fd
 
     #Graphical
     qbittorrent
