@@ -11,25 +11,36 @@
     };
   };
 
-  outputs = { self, nixpkgs, nvf, ... }@inputs:
-    let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
-    in
-    {
-      
+  outputs = {
+    self,
+    nixpkgs,
+    nvf,
+    ...
+  } @ inputs: let
+    system = "x86_64-linux";
+    pkgs = nixpkgs.legacyPackages.${system};
+  in {
+    nixosConfigurations = {
       # HP-x360
-      nixosConfigurations = {
-        hpx360 = nixpkgs.lib.nixosSystem {
-          specialArgs = {inherit inputs;};
-          modules = [ 
-            ./hosts/hpx360/configuration.nix
-            nvf.nixosModules.default
-            inputs.home-manager.nixosModules.default
-           ];
-        };
+      hpx360 = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs;};
+        modules = [
+          ./hosts/hpx360/configuration.nix
+          nvf.nixosModules.default
+          inputs.home-manager.nixosModules.default
+        ];
       };
-
-      # add other devices here
+      # PC
+      holopc = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs;};
+        modules = [
+          ./hosts/holoPC/configuration.nix
+          nvf.nixosModules.default
+          inputs.home-manager.nixosModules.default
+        ];
+      };
     };
+
+    # add other devices here
+  };
 }
