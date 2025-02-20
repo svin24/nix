@@ -1,5 +1,14 @@
-{...}: {
+{pkgs, ...}: {
+  #home.pointerCursor = {
+  #  hyprcursor = {
+  #    enable = true;
+  #    size = 24;
+  #  };
+  #  name = "Vanilla-DMZ";
+  #  package = with pkgs; [vanilla-dmz];
+  #};
   wayland.windowManager.hyprland = {
+    systemd.enable = false;
     enable = true;
     settings = {
       general = {
@@ -77,7 +86,7 @@
 
       ### Environment Variables
 
-      env = HYPRCURSOR_SIZE,24
+      env = XCURSOR_THEME,"Vanilla-DMZ"
       #env = QT_QPA_PLATFORMTHEME,gtk3
       env = QT_QPA_PLATFORMTHEME,KDE
       env = QT_STYLE_OVERRIDE,Breeze

@@ -7,30 +7,31 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ../../modules/kde.nix
-    #../../modules/gnome.nix
-    #../../modules/office.nix
-    #../../modules/podman.nix
-    #../../modules/waydroid.nix
     ../../modules/nix-ld.nix
     ../../modules/syspkg.nix
-    #../../modules/java.nix
     ../../modules/games.nix
-    #../../modules/virt-manager.nix
-    #../../modules/virtualbox.nix
     ../../modules/nvf.nix
     ../../modules/fonts.nix
-    ../../modules/hyprland.nix
+    ../../modules/kde.nix
     inputs.home-manager.nixosModules.default
   ];
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.grub.device = "nodev";
+  nix = {
+    settings.experimental-features = ["nix-command" "flakes"];
+    # AUTO CLEANUP
+    optimise.automatic = true;
+    optimise.dates = ["weekly"];
+  };
+
   networking.hostName = "holox360";
+
+  # Bootloader
   boot = {
+    loader = {
+      grub.device = "nodev";
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
     plymouth = {
       enable = true;
       theme = "bgrt";
@@ -79,34 +80,36 @@
     LC_TIME = "el_GR.UTF-8";
   };
 
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-
   # services.flatpak.enable = true;
   # Configure keymap in X11
-  services.xserver = {
-    xkb.layout = "us,gr";
-    xkb.variant = "";
-    xkb.options = "grp:alt_shift_toggle";
+
+  services = {
+    # SERVICES
+    printing.enable = true;
+    pulseaudio.enable = false;
+    xserver = {
+      enable = true;
+      xkb = {
+        layout = "us,gr";
+        variant = "";
+        options = "grp:alt_shift_toggle";
+      };
+      excludePackages = with pkgs; [
+        xterm
+      ];
+    };
   };
 
-  # sanity
-  services.xserver.excludePackages = with pkgs; [
-    xterm
-  ];
+  # just in case
   programs.nano.enable = true;
 
+  # currently using nvf
   # programs.neovim = {
   #   enable = true;
   #   vimAlias = true;
   #   viAlias = true;
   # };
 
-  # SERVICES
-  services.printing.enable = true;
-  services.pulseaudio.enable = false;
-
-  # BLUETOOTH
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -131,7 +134,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.john = {
     isNormalUser = true;
-    description = "John Iliopoulos";
+    description = "Fumo man";
     extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd"];
     subUidRanges = [
       {
@@ -145,8 +148,7 @@
         count = 65536;
       }
     ];
-    packages = with pkgs; [
-    ];
+    packages = with pkgs; [];
   };
 
   # Home manager
@@ -198,9 +200,6 @@
     dates = "daily";
     randomizedDelaySec = "45min";
   };
-  # AUTO CLEANUP
-  nix.optimise.automatic = true;
-  nix.optimise.dates = ["weekly"];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
