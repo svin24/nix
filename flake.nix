@@ -9,12 +9,18 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    aagl = {
+      url = "github:ezKEa/aagl-gtk-on-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     self,
     nixpkgs,
     nvf,
+    aagl,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -37,6 +43,10 @@
           ./hosts/holoPC/configuration.nix
           nvf.nixosModules.default
           inputs.home-manager.nixosModules.default
+          {
+            imports = [aagl.nixosModules.default];
+            nix.settings = aagl.nixConfig; # Set up Cachix
+          }
         ];
       };
     };

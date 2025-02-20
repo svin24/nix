@@ -2,29 +2,25 @@
   config,
   pkgs,
   inputs,
+  aagl,
   ...
 }: {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/kde.nix
-    #../../modules/gnome.nix
-    #../../modules/office.nix
-    #../../modules/podman.nix
-    #../../modules/waydroid.nix
     ../../modules/nix-ld.nix
     ../../modules/syspkg.nix
-    #../../modules/java.nix
     ../../modules/games.nix
-    #../../modules/virt-manager.nix
-    #../../modules/virtualbox.nix
     ../../modules/nvf.nix
     ../../modules/fonts.nix
     ../../modules/hyprland.nix
+    ../../modules/aagl.nix
     inputs.home-manager.nixosModules.default
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

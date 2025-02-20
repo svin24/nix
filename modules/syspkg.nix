@@ -6,6 +6,7 @@
   environment.systemPackages = with pkgs; [
     # General
     fastfetch
+    cachix
     wget
     ffmpeg
     yt-dlp
