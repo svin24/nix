@@ -14,19 +14,26 @@
     ../../modules/games.nix
     ../../modules/nvf.nix
     ../../modules/fonts.nix
-    ../../modules/hyprland.nix
     ../../modules/aagl.nix
     inputs.home-manager.nixosModules.default
   ];
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix = {
+    settings.experimental-features = ["nix-command" "flakes"];
+    # AUTO CLEANUP
+    optimise.automatic = true;
+    optimise.dates = ["weekly"];
+  };
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.grub.device = "nodev";
   networking.hostName = "HoloPC";
+
+  # Bootloader
   boot = {
+    loader = {
+      grub.device = "nodev";
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
     plymouth = {
       enable = true;
       theme = "bgrt";
@@ -75,21 +82,34 @@
     LC_TIME = "el_GR.UTF-8";
   };
 
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
+  # for pipewire
+  security.rtkit.enable = true;
 
-  # services.flatpak.enable = true;
-  # Configure keymap in X11
-  services.xserver = {
-    xkb.layout = "us,gr";
-    xkb.variant = "";
-    xkb.options = "grp:alt_shift_toggle";
+  services = {
+    # SERVICES
+    printing.enable = true;
+    pulseaudio.enable = false;
+    xserver = {
+      enable = true;
+      xkb = {
+        layout = "us,gr";
+        variant = "";
+        options = "grp:alt_shift_toggle";
+      };
+      excludePackages = with pkgs; [
+        xterm
+      ];
+    };
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      #jack.enable = true;
+      #media-session.enable = true;
+    };
   };
 
-  # sanity
-  services.xserver.excludePackages = with pkgs; [
-    xterm
-  ];
   programs.nano.enable = true;
 
   # programs.neovim = {
@@ -97,10 +117,6 @@
   #   vimAlias = true;
   #   viAlias = true;
   # };
-
-  # SERVICES
-  services.printing.enable = true;
-  services.pulseaudio.enable = false;
 
   # BLUETOOTH
   hardware.bluetooth = {
@@ -111,17 +127,6 @@
         Experimental = true;
       };
     };
-  };
-
-  # PIPEWIRE
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    #jack.enable = true;
-    #media-session.enable = true;
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -141,8 +146,7 @@
         count = 65536;
       }
     ];
-    packages = with pkgs; [
-    ];
+    #packages = with pkgs; [];
   };
 
   # Home manager
@@ -194,9 +198,6 @@
     dates = "daily";
     randomizedDelaySec = "45min";
   };
-  # AUTO CLEANUP
-  nix.optimise.automatic = true;
-  nix.optimise.dates = ["weekly"];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
