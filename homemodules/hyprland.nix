@@ -1,0 +1,262 @@
+{...}: {
+  wayland.windowManager.hyprland = {
+    enable = true;
+    settings = {
+      general = {
+        gaps_in = 2;
+        gaps_out = 2;
+        border_size = 1;
+        "col.active_border" = "rgb(f5f5f5)";
+        #col.inactive_border = rgb(52494E)
+
+        resize_on_border = false;
+        layout = "master";
+        allow_tearing = true;
+      };
+
+      input = {
+        kb_layout = "us,gr";
+        #kb_variant =
+        #kb_model =
+        kb_options = "grp:alt_shift_toggle";
+        #kb_rules =
+
+        follow_mouse = 1;
+
+        touchpad.natural_scroll = true;
+
+        sensitivity = 0;
+      };
+
+      decoration = {
+        rounding = 3;
+        blur.enabled = true;
+        shadow.enabled = true;
+      };
+
+      animations.enabled = true;
+
+      master.new_status = "master";
+      master.new_on_top = true;
+
+      gestures.workspace_swipe = true;
+      misc.force_default_wallpaper = 1;
+      misc.disable_hyprland_logo = true;
+
+      #device = {
+      #  name = "wacom-intuos-s-pen";
+      #  output = "HDMI-A-1";
+      #};
+    };
+    extraConfig = ''
+
+      monitor=eDP-1, 1920x1080, 0x0, 1.0
+      #monitor=HDMI-A-1, 1920x1080@60, -1920x-600, 1
+      # LAPTOP LID STUFF
+      #bindl=,switch:on:Lid Switch,exec,hyprctl keyword monitor "eDP-1, disable"
+      #bindl=,switch:off:Lid Switch,exec,hyprctl keyword monitor "eDP-1, 1920x1080, 0x0, 1"
+
+      ### Launch stuff
+      exec-once = systemctl --user start hyprpolkitagent
+      exec-once = hypridle
+      exec-once = mako
+      exec-once = waybar
+      #exec-once = dbus-update-activation-environment --all --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP & kwalletd6
+      exec-once = swaybg -m fill -i ~/Nextcloud/Wallpapers/photo-1516474642997-b86ccf7065a4.jpeg
+
+      #exec-once = steam -silent
+      ### Variables
+
+      # Set programs that you use
+      $nrun = rofi -show run
+      $drun = rofi -show drun
+      $emoji = ~/.config/scripts/bemoji
+      $terminal = alacritty
+      $fileManager = $terminal -e lf
+      $screenshot = hyprshot -z -m region -o ~/Screenshots
+
+      ### Environment Variables
+
+      env = HYPRCURSOR_SIZE,24
+      #env = QT_QPA_PLATFORMTHEME,gtk3
+      env = QT_QPA_PLATFORMTHEME,KDE
+      env = QT_STYLE_OVERRIDE,Breeze
+      env = XDG_SESSION_TYPE,wayland
+      env = QT_QPA_PLATFORM,wayland
+      env = QT_AUTO_SCREEN_SCALE_FACTOR,1
+      env = QT_WAYLAND_DISABLE_WINDOWDECORATION,1
+      env = CUR_TERMINAL,$terminal
+      #env = XMODIFIERS,@im,fcitx
+      #env = GTK_IM_MODULE,fcitx
+      ### Window Rules
+
+      # Example windowrule v1
+      # windowrule = float, ^(nm-connection)$
+      # Example windowrule v2
+      #windowrulev2 = float,class:^(kitty)$,title:^(kitty)$
+      # Ignore maximize requests from apps. You'll probably like this.
+      windowrulev2 = suppressevent maximize, class:.*
+      # Fix some dragging issues with XWayland
+      windowrulev2 = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
+      windowrulev2 = float,class:^(nm-connection-editor)$
+      windowrulev2 = float,class:^(NetworkTUI)$
+      windowrulev2 = float,title:^(Copying * — Dolphin)$
+      windowrulev2 = float,title:^(Moving — Dolphin)$
+      windowrulev2 = float,title:^(nmtui)$
+      layerrule = noanim, menu
+      layerrule = noanim, rofi
+      layerrule = noanim, waybar
+      windowrulev2 = float,class:^(blueman-manager)$
+      windowrulev2 = float,class:^(org.freedesktop.impl.portal.desktop.kde)$
+      windowrulev2 = float,class:^(pavucontrol-qt)$
+      # STEAM GAMES
+      windowrulev2 = immediate, class:^(steam_app_.*)$
+
+      ### Keybindings
+
+      # See https://wiki.hyprland.org/Configuring/Keywords/ for more
+      $mainMod = SUPER
+      $changeLang = SHIFT ALT_R
+      # Example binds, see https://wiki.hyprland.org/Configuring/Binds/ for more
+      bind = $mainMod, Return, exec, $terminal
+      bind = $mainMod, Q, killactive,
+
+      bind = $mainMod, R,exec, $nrun
+      bind = $mainMod, E,exec, $emoji
+      bind = $mainMod SHIFT, R, exec, $drun
+
+      bind = $mainMod CTRL SHIFT, M, exit,
+      bind = $mainMod, M, exec, $fileManager
+      bind = $mainMod, F, togglefloating
+      bind = $mainMod SHIFT, F, fullscreen
+      bind = $mainMod SHIFT, P, pseudo, # dwindle
+      bind = $mainMod SHIFT, J, togglesplit, # dwindle
+      bind = , Print, exec, $screenshot
+      bind = $mainMod CTRL SHIFT, L, exec, hyprlock
+      # Move focus with mainMod + arrow keys
+      bind = $mainMod, H, movefocus, l
+      bind = $mainMod, L, movefocus, r
+      bind = $mainMod, K, movefocus, u
+      bind = $mainMod, J, movefocus, d
+      bind = $mainMod SHIFT, H, movewindow, l
+      bind = $mainMod SHIFT, L, movewindow, r
+      bind = $mainMod SHIFT, K, movewindow, u
+      bind = $mainMod SHIFT, J, movewindow, d
+
+      # Special Keys
+      bindel = ,XF86MonBrightnessUP, exec, brightnessctl s 5%+
+      bindel = ,XF86MonBrightnessDown, exec, brightnessctl s 5%-
+      bind = , XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+      bind = , XF86AudioLowerVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-
+      bind = , XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+      bind = , XF86AudioPlay, exec, playerctl play-pause
+      bind = , XF86AudioNext, exec, playerctl next
+      bind = , XF86AudioPrev, exec, playerctl previous
+      bind = , XF86audiostop, exec, playerctl stop
+
+      # Switch workspaces with mainMod + [0-9]
+      bind = $mainMod, 1, workspace, 1
+      bind = $mainMod, 2, workspace, 2
+      bind = $mainMod, 3, workspace, 3
+      bind = $mainMod, 4, workspace, 4
+      bind = $mainMod, 5, workspace, 5
+      bind = $mainMod, 6, workspace, 6
+      bind = $mainMod, 7, workspace, 7
+      bind = $mainMod, 8, workspace, 8
+      bind = $mainMod, 9, workspace, 9
+      bind = $mainMod, 0, workspace, 10
+
+      # Move active window to a workspace with mainMod + SHIFT + [0-9]
+      bind = $mainMod SHIFT, 1, movetoworkspace, 1
+      bind = $mainMod SHIFT, 2, movetoworkspace, 2
+      bind = $mainMod SHIFT, 3, movetoworkspace, 3
+      bind = $mainMod SHIFT, 4, movetoworkspace, 4
+      bind = $mainMod SHIFT, 5, movetoworkspace, 5
+      bind = $mainMod SHIFT, 6, movetoworkspace, 6
+      bind = $mainMod SHIFT, 7, movetoworkspace, 7
+      bind = $mainMod SHIFT, 8, movetoworkspace, 8
+      bind = $mainMod SHIFT, 9, movetoworkspace, 9
+      bind = $mainMod SHIFT, 0, movetoworkspace, 10
+
+      # Example special workspace (scratchpad)
+      bind = $mainMod, S, togglespecialworkspace, magic
+      bind = $mainMod SHIFT, S, movetoworkspace, special:magic
+
+      # Scroll through existing workspaces with mainMod + scroll
+      bind = $mainMod, mouse_down, workspace, e+1
+      bind = $mainMod, mouse_up, workspace, e-1
+
+      # Scroll through workspaces with mainmod+ctrl+arrow keys
+      bind = $mainMod CTRL, right, workspace, e+1
+      bind = $mainMod CTRL, left, workspace, e-1
+
+      # Move/resize windows with mainMod + LMB/RMB and dragging
+      bindm = $mainMod, mouse:272, movewindow
+      bindm = $mainMod, mouse:273, resizewindow
+
+      # Laptop specific
+      bindm = $mainMod SHIFT, mouse:272,resizewindow
+    '';
+  };
+
+  ### HYPRLOCK
+  programs.hyprlock = {
+    enable = true;
+    extraConfig = ''
+      background {
+          path = screenshot
+          blur_passes = 3
+          blur_size = 3
+          noise = 0.0117
+          contrast = 0.8916
+          brightness = 0.5
+          vibrancy = 0.1696
+          vibrancy_darkness = 0.5
+      }
+
+      input-field {
+          size = 200, 50
+          outline_thickness = 3
+          # characteristics
+          dots_size = 0.33
+          dots_spacing = 0.15
+          dots_center = false
+          dots_rounding = 1
+          rounding = 3
+          # basic colors
+          outer_color = rgb(52494e)
+          inner_color = rgb(181818)
+          font_color = rgb(f5f5f5)
+          fade_on_empty = false
+          fade_timeout = 1000
+          placeholder_text = <b>Input Password...</b>
+          hide_input = false
+          check_color = rgb(ffdd33)
+          fail_color = rgb(f43841)
+          fail_text = <b>$FAIL ($ATTEMPTS)</b>
+          fail_transition = 500
+          capslock_color = -1
+          numlock_color = -1
+          bothlock_color = -1
+          invert_numlock = false
+          #Font
+          font_size = 16
+          font_family = Noto Sans
+          position = 0, -20
+          halign = center
+          valign = center
+      }
+
+      label {
+          text = cmd[update:1000] echo "<span>$(date "+%A %d/%m %H:%M")</span>"
+          color = rgb(f5f5f5)
+          font_size = 25
+          font_family = Noto Sans
+
+          position = 0, 80
+          halign = center
+          valign = center
+      }
+    '';
+  };
+}

@@ -1,86 +1,48 @@
-{ config, pkgs, ... }:
-
 {
+  config,
+  pkgs,
+  ...
+}: {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = "john";
-  home.homeDirectory = "/home/john";
-
-  home.stateVersion = "24.11"; # Please read the comment before changing.
-
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
-  home.packages = [
-    # # It is sometimes useful to fine-tune packages, for example, by applying
-    # # overrides. You can do that directly here, just don't forget the
-    # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
-    # # fonts?
-    # (pkgs.nerdfonts.override { fonts = [ "FantasqueSansMono" ]; })
-
-    # # You can also create simple shell scripts directly inside your
-    # # configuration. For example, this adds a command 'my-hello' to your
-    # # environment:
-    # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
-    # '')
+  imports = [
+    ../../homemodules/hyprland.nix
+    ../../homemodules/wmExtras.nix
   ];
 
-  # Home Manager is pretty good at managing dotfiles. The primary way to manage
-  # plain files is through 'home.file'.
-  home.file = {
-    # # Building this configuration will create a copy of 'dotfiles/screenrc' in
-    # # the Nix store. Activating the configuration will then make '~/.screenrc' a
-    # # symlink to the Nix store copy.
-    # ".screenrc".source = dotfiles/screenrc;
+  home = {
+    username = "john";
+    homeDirectory = "/home/john";
+    stateVersion = "25.05";
 
-    # # You can also set the file content immediately.
-    # ".gradle/gradle.properties".text = ''
-    #   org.gradle.console=verbose
-    #   org.gradle.daemon.idletimeout=3600000
-    # '';
+    packages = [];
+    file = {};
+    sessionVariables = {};
   };
 
-  # Home Manager can also manage your environment variables through
-  # 'home.sessionVariables'. If you don't want to manage your shell through Home
-  # Manager then you have to manually source 'hm-session-vars.sh' located at
-  # either
-  #
-  #  ~/.nix-profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  ~/.local/state/nix/profiles/profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  /etc/profiles/per-user/john/etc/profile.d/hm-session-vars.sh
-  #
-  home.sessionVariables = {
-    #EDITOR = "nvim";
-  };
-
-  programs.git = {
-    package = pkgs.gitAndTools.gitFull;
-    enable = true;
-    userName = "svin24";
-    userEmail = "svin.mail.24@gmail.com";
-  };
-
-  programs.bash.enable = true;
-  programs.bash.shellAliases = {
-    ll = "ls -l";
-    vim = "nvim";
-    #    nixt = "sudo nixos-rebuild test --flake $HOME/nixos/";
-    #    nixs = "sudo nixos-rebuild switch --flake $HOME/nixos/";
-    #    nixf = "nix flake update $HOME/nixos";
-  };
-
-  programs.bash.profileExtra = ''
-      eval "$(ssh-agent -s)"
-      ssh-add ~/.ssh/id_git '';
-
-  programs.bash.sessionVariables= {
-    GOPATH = "$HOME/.go";
+  programs = {
+    git = {
+      package = pkgs.gitAndTools.gitFull;
+      enable = true;
+      userName = "svin24";
+      userEmail = "svin.mail.24@gmail.com";
+    };
+    bash = {
+      enable = true;
+      shellAliases = {
+        ll = "ls -l";
+        vim = "nvim";
+        #    nixt = "sudo nixos-rebuild test --flake $HOME/nixos/";
+        #    nixs = "sudo nixos-rebuild switch --flake $HOME/nixos/";
+        #    nixf = "nix flake update $HOME/nixos";
+      };
+      profileExtra = ''
+        eval "$(ssh-agent -s)"
+        ssh-add ~/.ssh/id_git '';
+      sessionVariables = {
+        GOPATH = "$HOME/.go";
+      };
+    };
   };
 
   # Let Home Manager install and manage itself.

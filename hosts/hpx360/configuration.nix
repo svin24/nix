@@ -20,6 +20,7 @@
     #../../modules/virtualbox.nix
     ../../modules/nvf.nix
     ../../modules/fonts.nix
+    ../../modules/hyprland.nix
     inputs.home-manager.nixosModules.default
   ];
 
