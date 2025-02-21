@@ -23,6 +23,7 @@
     krita
     backintime
     brave
+    thunderbird
     haruna
     nextcloud-client
 

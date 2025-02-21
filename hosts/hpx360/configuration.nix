@@ -80,7 +80,6 @@
     LC_TIME = "el_GR.UTF-8";
   };
 
-  # services.flatpak.enable = true;
   # Configure keymap in X11
 
   services = {
@@ -98,6 +97,8 @@
         xterm
       ];
     };
+    # possibly needed for portals
+    flatpak.enable = true;
   };
 
   # just in case

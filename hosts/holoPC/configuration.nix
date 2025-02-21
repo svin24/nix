@@ -108,6 +108,8 @@
       #jack.enable = true;
       #media-session.enable = true;
     };
+    # possibly needed for portals
+    #flatpak.enable = true;
   };
 
   programs.nano.enable = true;

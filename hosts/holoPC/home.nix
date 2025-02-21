@@ -6,8 +6,8 @@
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   imports = [
-    ../../homemodules/hyprland.nix
-    ../../homemodules/wmExtras.nix
+    #../../homemodules/hyprland.nix
+    #../../homemodules/wmExtras.nix
   ];
 
   home = {
