@@ -10,11 +10,12 @@
     wget
     ffmpeg
     yt-dlp
-    psmisc
+    #psmisc
     htop
     direnv
-    toybox
-    busybox
+    #findutils
+    #busybox
+    uutils-coreutils-noprefix
     tmux
     fd
 
