@@ -17,6 +17,7 @@ in {
         useSystemClipboard = true;
         theme.enable = false;
 
+        options = {mouse = "a";};
         telescope = {
           enable = true;
           mappings.liveGrep = "<leader>sg";

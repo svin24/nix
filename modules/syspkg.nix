@@ -8,7 +8,7 @@
     fastfetch
     cachix
     wget
-    ffmpeg
+    ffmpeg-full
     yt-dlp
     #psmisc
     htop
@@ -27,6 +27,8 @@
     thunderbird
     haruna
     nextcloud-client
+    unityhub
+    #android-studio-full
 
     # used by neovim
     wl-clipboard

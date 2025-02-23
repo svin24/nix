@@ -61,6 +61,7 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.android_sdk.accept_license = true;
   # Enable networking
   networking.networkmanager.enable = true;
 
@@ -113,6 +114,7 @@
   };
 
   programs.nano.enable = true;
+  programs.adb.enable = true;
 
   # programs.neovim = {
   #   enable = true;
@@ -135,7 +137,7 @@
   users.users.john = {
     isNormalUser = true;
     description = "John Iliopoulos";
-    extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd"];
+    extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd" "adbusers"];
     subUidRanges = [
       {
         startUid = 100000;
