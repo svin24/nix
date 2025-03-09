@@ -6,11 +6,8 @@
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     prismlauncher
-    bottles
-    pcsx2
+    retroarch-bare
     steam-devices-udev-rules
-    #cemu
-    #ryujinx #installs a bunch of crap so don't bother use nix-ld
   ];
   programs.gamescope = {
     enable = true;

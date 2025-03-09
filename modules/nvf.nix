@@ -9,6 +9,13 @@
     };
   };
 in {
+  # required for nice vim usage
+  environment.systemPackages = with pkgs; [
+    wl-clipboard
+    gcc
+    ripgrep
+    fd
+  ];
   programs.nvf = {
     enable = true;
     settings = {

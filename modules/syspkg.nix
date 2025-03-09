@@ -18,6 +18,8 @@
     uutils-coreutils-noprefix
     tmux
     fd
+    ripgrep
+    wl-clipboard
 
     #Graphical
     qbittorrent
@@ -28,11 +30,6 @@
     haruna
     nextcloud-client
     unityhub
-    #android-studio-full
-
-    # used by neovim
-    wl-clipboard
-    gcc
-    ripgrep
+    alacritty
   ];
 }
