@@ -8,6 +8,7 @@
   imports = [
     ../../homemodules/hyprland.nix
     ../../homemodules/wmExtras.nix
+    ../../homemodules/helix.nix
   ];
 
   home = {

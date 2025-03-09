@@ -16,6 +16,7 @@ in {
       vim = {
         useSystemClipboard = true;
         theme.enable = false;
+        undoFile.enable = true;
 
         options = {mouse = "a";};
         telescope = {

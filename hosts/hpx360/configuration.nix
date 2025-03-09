@@ -7,7 +7,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ../../modules/nix-ld.nix
+    #../../modules/nix-ld.nix
     ../../modules/syspkg.nix
     ../../modules/games.nix
     ../../modules/nvf.nix
