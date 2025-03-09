@@ -12,15 +12,14 @@ in {
   # required for nice vim usage
   environment.systemPackages = with pkgs; [
     wl-clipboard
-    gcc
     ripgrep
     fd
   ];
   programs.nvf = {
     enable = true;
     settings = {
-      vim.globals.mapleader = " ";
       vim = {
+        globals.mapleader = " ";
         useSystemClipboard = true;
         theme.enable = false;
         undoFile.enable = true;
@@ -45,6 +44,7 @@ in {
           nvim-dap.enable = true;
         };
 
+        withNodeJs = true;
         languages = {
           enableLSP = true;
           enableFormat = true;
@@ -55,6 +55,9 @@ in {
           nix.enable = true;
           ts.enable = true;
           rust.enable = true;
+          html.enable = true;
+          markdown.enable = true;
+          zig.enable = true;
           clang.enable = true;
           lua.enable = true;
           go.enable = true;
@@ -65,13 +68,13 @@ in {
           setup = ''
             require('accent').setup {
                      -- color to use, removing this line uses a random accent color
-                     accent_color = 'orange',
-                     --      custom_accent = {
-                     --        fg = '#FF0000', -- Hex foreground
-                     --        bg = '#AA0000', -- Hex background
-                     --        ctermfg = 196, -- Terminal foreground
-                     --        ctermbg = 124, -- Terminal background
-                     --      },
+                     accent_color = 'green',
+                     -- custom_accent = {
+                     --   fg = '#73d936', -- Hex foreground
+                     --   bg = '#181818', -- Hex background
+                     --   ctermfg = 196, -- Terminal foreground
+                     --   ctermbg = 124, -- Terminal background
+                     -- },
 
 
                      -- makes the background and some text colours darker.

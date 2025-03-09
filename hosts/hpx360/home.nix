@@ -12,7 +12,7 @@
     ../../homemodules/alacritty.nix
     ../../homemodules/prog.nix
   ];
-
+  nixpkgs.config.allowUnfree = true;
   home = {
     username = "john";
     homeDirectory = "/home/john";
@@ -34,7 +34,7 @@
       enable = true;
       shellAliases = {
         ll = "ls -l";
-        vim = "nvim";
+        #vim = "nvim";
         #    nixt = "sudo nixos-rebuild test --flake $HOME/nixos/";
         #    nixs = "sudo nixos-rebuild switch --flake $HOME/nixos/";
         #    nixf = "nix flake update $HOME/nixos";

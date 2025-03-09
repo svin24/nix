@@ -3,14 +3,15 @@
   pkgs,
   ...
 }: {
+  # global packages
   environment.systemPackages = with pkgs; [
     # General
     fastfetch
     cachix
     wget
-    ffmpeg-full
-    yt-dlp
-    #psmisc
+    #ffmpeg-full
+    #yt-dlp
+    psmisc
     htop
     direnv
     #findutils
@@ -20,16 +21,5 @@
     fd
     ripgrep
     wl-clipboard
-
-    #Graphical
-    qbittorrent
-    krita
-    backintime
-    brave
-    thunderbird
-    haruna
-    nextcloud-client
-    unityhub
-    alacritty
   ];
 }

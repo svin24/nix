@@ -8,5 +8,6 @@
     elisa
     okular
     gwenview
+    kate
   ];
 }
