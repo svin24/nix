@@ -13,6 +13,7 @@
     ../../homemodules/alacritty.nix
   ];
 
+  nixpkgs.config.allowUnfree = true;
   home = {
     username = "john";
     homeDirectory = "/home/john";
