@@ -149,7 +149,8 @@
         count = 65536;
       }
     ];
-    packages = with pkgs; [];
+    shell = pkgs.zsh;
+    # packages = with pkgs; [];
   };
 
   # Home manager

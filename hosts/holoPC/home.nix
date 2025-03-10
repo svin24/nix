@@ -2,7 +2,15 @@
   config,
   pkgs,
   ...
-}: {
+}: let
+  profileExt = ''
+    eval "$(ssh-agent -s)"
+    ssh-add ~/.ssh/id_git
+  '';
+  sessionVar = {
+    GOPATH = "$HOME/.go";
+  };
+in {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   imports = [
@@ -21,7 +29,11 @@
 
     packages = [];
     file = {};
-    sessionVariables = {};
+
+    shellAliases = {
+      ll = "ls -l";
+    };
+    shell.enableShellIntegration = true;
   };
 
   programs = {
@@ -31,21 +43,28 @@
       userName = "svin24";
       userEmail = "svin.mail.24@gmail.com";
     };
+
     bash = {
+      enable = false;
+      profileExtra = profileExt;
+      sessionVariables = sessionVar;
+    };
+
+    zsh = {
       enable = true;
-      shellAliases = {
-        ll = "ls -l";
-        vim = "nvim";
-        #    nixt = "sudo nixos-rebuild test --flake $HOME/nixos/";
-        #    nixs = "sudo nixos-rebuild switch --flake $HOME/nixos/";
-        #    nixf = "nix flake update $HOME/nixos";
-      };
-      profileExtra = ''
-        eval "$(ssh-agent -s)"
-        ssh-add ~/.ssh/id_git '';
-      sessionVariables = {
-        GOPATH = "$HOME/.go";
-      };
+      autocd = true;
+      autosuggestion.enable = true;
+      syntaxHighlighting.enable = true;
+      profileExtra = profileExt;
+      sessionVariables = sessionVar;
+    };
+  };
+
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Breeze";
+      package = pkgs.kdePackages.breeze-gtk;
     };
   };
 

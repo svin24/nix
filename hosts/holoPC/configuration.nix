@@ -115,6 +115,7 @@
 
   programs.nano.enable = true;
   programs.adb.enable = true;
+  programs.zsh.enable = true;
 
   # programs.neovim = {
   #   enable = true;
@@ -134,23 +135,26 @@
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.john = {
-    isNormalUser = true;
-    description = "John Iliopoulos";
-    extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd" "adbusers"];
-    subUidRanges = [
-      {
-        startUid = 100000;
-        count = 65536;
-      }
-    ];
-    subGidRanges = [
-      {
-        startGid = 100000;
-        count = 65536;
-      }
-    ];
-    #packages = with pkgs; [];
+  users = {
+    defaultUserShell = pkgs.zsh;
+    users.john = {
+      isNormalUser = true;
+      description = "John Iliopoulos";
+      extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd" "adbusers"];
+      subUidRanges = [
+        {
+          startUid = 100000;
+          count = 65536;
+        }
+      ];
+      subGidRanges = [
+        {
+          startGid = 100000;
+          count = 65536;
+        }
+      ];
+      #packages = with pkgs; [];
+    };
   };
 
   # Home manager
@@ -159,6 +163,7 @@
     users = {
       "john" = import ./home.nix;
     };
+    backupFileExtension = "hmbackup";
   };
 
   environment.shellAliases = {
