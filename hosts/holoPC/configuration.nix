@@ -110,7 +110,7 @@
       #media-session.enable = true;
     };
     # possibly needed for portals
-    #flatpak.enable = true;
+    flatpak.enable = true;
   };
 
   programs.nano.enable = true;

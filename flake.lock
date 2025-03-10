@@ -80,11 +80,19 @@
         ]
       },
       "locked": {
+<<<<<<< HEAD
         "lastModified": 1741531001,
         "narHash": "sha256-IzhBDZkoaD/vEBs4utA9hmvtxecCofxkP809yGC/LyY=",
         "owner": "nix-community",
         "repo": "home-manager",
         "rev": "cf47e7ea2182c5638fdd1b42de329cc7d185cf8b",
+=======
+        "lastModified": 1741613526,
+        "narHash": "sha256-HUEfRLqCy47BQ7kOG4SRVhqE7J6lkFzAagnd13I17qk=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "3593ee59a44974b8518829a5239b2f77222e3c81",
+>>>>>>> 02c9c4d (current)
         "type": "github"
       },
       "original": {
@@ -205,11 +213,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1741477095,
-        "narHash": "sha256-aiaCmDReL34ViSB7ArVq8vB2VdTDVft1+vKfWkWeyUo=",
+        "lastModified": 1741597428,
+        "narHash": "sha256-spsujaoDbKjp1IYBPp0qMyVoPL6wDTsoa9CpIby4wPA=",
         "owner": "notashelf",
         "repo": "nvf",
-        "rev": "6576509cd559aec3da271d12fa911d04d44708ec",
+        "rev": "28b48565f024a20a44bee850f6819d1e5b3972ec",
         "type": "github"
       },
       "original": {

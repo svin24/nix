@@ -18,33 +18,33 @@
   boot.extraModulePackages = [];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/8093808a-e3b8-440f-a951-f9498bdc916d";
+    device = "/dev/disk/by-uuid/16028fe8-cc56-49e9-b40b-6529f24dd0a1";
     fsType = "btrfs";
-    options = ["subvol=root"];
+    options = ["subvol=root" "compress=zstd"];
   };
 
   fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/8093808a-e3b8-440f-a951-f9498bdc916d";
+    device = "/dev/disk/by-uuid/16028fe8-cc56-49e9-b40b-6529f24dd0a1";
     fsType = "btrfs";
-    options = ["subvol=home"];
+    options = ["subvol=home" "compress=zstd"];
   };
 
   fileSystems."/nix" = {
-    device = "/dev/disk/by-uuid/8093808a-e3b8-440f-a951-f9498bdc916d";
+    device = "/dev/disk/by-uuid/16028fe8-cc56-49e9-b40b-6529f24dd0a1";
     fsType = "btrfs";
-    options = ["subvol=nix"];
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/18AA-FEF3";
-    fsType = "vfat";
-    options = ["fmask=0022" "dmask=0022"];
+    options = ["subvol=nix" "compress=zstd" "noatime"];
   };
 
   fileSystems."/run/media/john/Secondary" = {
     device = "/dev/disk/by-uuid/34f48adb-5dd5-4d42-84ca-bbd9e5e175e5";
     fsType = "xfs";
     options = ["nofail"];
+  };
+
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-uuid/0E4B-1089";
+    fsType = "vfat";
+    options = ["fmask=0022" "dmask=0022"];
   };
 
   swapDevices = [];
