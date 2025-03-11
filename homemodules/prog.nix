@@ -10,6 +10,8 @@
     cargo
     rust-analyzer
 
+    deno
+
     # terminal
     ffmpeg-full
     yt-dlp
@@ -17,7 +19,8 @@
     # graphical
     qbittorrent
     krita
-    brave
+    # brave
+    scanmem
     #thunderbird
     nextcloud-client
     unityhub
