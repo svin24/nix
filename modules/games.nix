@@ -1,13 +1,9 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     prismlauncher
     retroarch-bare
-    steam-devices-udev-rules
+    steam-devices-udev-rules # this guy right here
   ];
   programs.gamescope = {
     enable = true;
@@ -19,5 +15,7 @@
     dedicatedServer.openFirewall = true;
   };
 
-  hardware.xone.enable = true;
+  services.udev.extraRules = ''
+    SUBSYSTEM=="input", ATTRS{idVendor}=="2dc8", ATTRS{idProduct}=="3106", MODE="0660", GROUP="input"
+  '';
 }

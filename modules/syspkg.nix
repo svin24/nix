@@ -12,6 +12,7 @@
     #ffmpeg-full
     #yt-dlp
     psmisc
+    usbutils
     htop
     direnv
     #findutils
