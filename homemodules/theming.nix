@@ -1,15 +1,15 @@
 {pkgs, ...}: {
-  gtk = {
-    enable = true;
-    iconTheme = {
-      name = "Breeze";
-      package = pkgs.kdePackages.breeze-gtk;
-    };
-    theme = {
-      name = "Breeze";
-      package = pkgs.kdePackages.breeze-gtk;
-    };
-  };
+  #gtk = {
+  #  enable = true;
+  #  iconTheme = {
+  #    name = "Breeze";
+  #    package = pkgs.kdePackages.breeze-gtk;
+  #  };
+  #  theme = {
+  #    name = "Breeze";
+  #    package = pkgs.kdePackages.breeze-gtk;
+  #  };
+  #};
 
   qt = {
     enable = true;
