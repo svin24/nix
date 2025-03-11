@@ -21,6 +21,7 @@ _: {
       };
     };
 
+    terminal.shell.program = "/run/current-system/sw/bin/zsh";
     colors = {
       bright = {
         black = "#52494e";
