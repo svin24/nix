@@ -5,8 +5,10 @@
   ...
 }: {
   imports = [
+    
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../../modules/base.nix
     ../../modules/kde.nix
     #../../modules/nix-ld.nix
     ../../modules/syspkg.nix
@@ -112,10 +114,6 @@
     flatpak.enable = true;
   };
 
-  programs.nano.enable = true;
-  programs.adb.enable = true;
-  programs.zsh.enable = true;
-
   # programs.neovim = {
   #   enable = true;
   #   vimAlias = true;
@@ -135,7 +133,6 @@
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users = {
-    defaultUserShell = pkgs.zsh;
     users.john = {
       isNormalUser = true;
       extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd" "adbusers"];
@@ -194,17 +191,17 @@
   ];
 
   # AUTO UPDATES
-  system.autoUpgrade = {
-    enable = true;
-    flake = inputs.self.outPath;
-    flags = [
-      "--update-input"
-      "nixpkgs"
-      "-L" # print build logs
-    ];
-    dates = "daily";
-    randomizedDelaySec = "45min";
-  };
+  # system.autoUpgrade = {
+  #   enable = true;
+  #   flake = inputs.self.outPath;
+  #   flags = [
+  #     "--update-input"
+  #     "nixpkgs"
+  #     "-L" # print build logs
+  #   ];
+  #   dates = "daily";
+  #   randomizedDelaySec = "45min";
+  # };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

@@ -25,5 +25,6 @@
     unzip
     unrar
     p7zip
+    nano #just in case
   ];
 }
