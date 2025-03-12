@@ -14,6 +14,7 @@
     ../../homemodules/helix.nix
     #../../homemodules/alacritty.nix
     ../../homemodules/kitty.nix
+    ../../homemodules/obs.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
