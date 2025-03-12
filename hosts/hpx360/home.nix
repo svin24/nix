@@ -6,12 +6,17 @@
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   imports = [
+    ../../homemodules/theming.nix
+    ../../homemodules/shells.nix
     #../../homemodules/hyprland.nix
     #../../homemodules/wmExtras.nix
-    ../../homemodules/helix.nix
-    ../../homemodules/alacritty.nix
     ../../homemodules/prog.nix
+    #../../homemodules/helix.nix
+    #../../homemodules/alacritty.nix
+    ../../homemodules/kitty.nix
+    #../../homemodules/obs.nix
   ];
+
   nixpkgs.config.allowUnfree = true;
   home = {
     username = "john";
@@ -20,7 +25,11 @@
 
     packages = [];
     file = {};
-    sessionVariables = {};
+
+    shellAliases = {
+      ll = "ls -l";
+    };
+    shell.enableShellIntegration = true;
   };
 
   programs = {
@@ -29,22 +38,6 @@
       enable = true;
       userName = "svin24";
       userEmail = "svin.mail.24@gmail.com";
-    };
-    bash = {
-      enable = true;
-      shellAliases = {
-        ll = "ls -l";
-        #vim = "nvim";
-        #    nixt = "sudo nixos-rebuild test --flake $HOME/nixos/";
-        #    nixs = "sudo nixos-rebuild switch --flake $HOME/nixos/";
-        #    nixf = "nix flake update $HOME/nixos";
-      };
-      profileExtra = ''
-        eval "$(ssh-agent -s)"
-        ssh-add ~/.ssh/id_git '';
-      sessionVariables = {
-        GOPATH = "$HOME/.go";
-      };
     };
   };
 

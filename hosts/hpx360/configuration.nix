@@ -7,12 +7,13 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../../modules/kde.nix
     #../../modules/nix-ld.nix
     ../../modules/syspkg.nix
     ../../modules/games.nix
     ../../modules/nvf.nix
     ../../modules/fonts.nix
-    ../../modules/kde.nix
+    #../../modules/aagl.nix
     inputs.home-manager.nixosModules.default
   ];
 
@@ -59,6 +60,7 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.android_sdk.accept_license = true;
   # Enable networking
   networking.networkmanager.enable = true;
 
@@ -80,7 +82,8 @@
     LC_TIME = "el_GR.UTF-8";
   };
 
-  # Configure keymap in X11
+  # for pipewire
+  security.rtkit.enable = true;
 
   services = {
     # SERVICES
@@ -97,20 +100,29 @@
         xterm
       ];
     };
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      #jack.enable = true;
+      #media-session.enable = true;
+    };
     # possibly needed for portals
     flatpak.enable = true;
   };
 
-  # just in case
   programs.nano.enable = true;
+  programs.adb.enable = true;
+  programs.zsh.enable = true;
 
-  # currently using nvf
   # programs.neovim = {
   #   enable = true;
   #   vimAlias = true;
   #   viAlias = true;
   # };
 
+  # BLUETOOTH
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -121,36 +133,26 @@
     };
   };
 
-  # PIPEWIRE
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    #jack.enable = true;
-    #media-session.enable = true;
-  };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.john = {
-    isNormalUser = true;
-    description = "Fumo man";
-    extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd"];
-    subUidRanges = [
-      {
-        startUid = 100000;
-        count = 65536;
-      }
-    ];
-    subGidRanges = [
-      {
-        startGid = 100000;
-        count = 65536;
-      }
-    ];
-    shell = pkgs.zsh;
-    # packages = with pkgs; [];
+  users = {
+    defaultUserShell = pkgs.zsh;
+    users.john = {
+      isNormalUser = true;
+      extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd" "adbusers"];
+      subUidRanges = [
+        {
+          startUid = 100000;
+          count = 65536;
+        }
+      ];
+      subGidRanges = [
+        {
+          startGid = 100000;
+          count = 65536;
+        }
+      ];
+      #packages = with pkgs; [];
+    };
   };
 
   # Home manager
@@ -159,6 +161,7 @@
     users = {
       "john" = import ./home.nix;
     };
+    backupFileExtension = "hmbackup";
   };
 
   environment.shellAliases = {
@@ -209,5 +212,5 @@
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
-  system.stateVersion = "24.11"; # Did you read the comment?
+  system.stateVersion = "25.05"; # Did you read the comment?
 }
