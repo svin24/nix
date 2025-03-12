@@ -25,6 +25,7 @@
     nextcloud-client
     unityhub
     discord
+    shadps4
 
     qview
     mpv

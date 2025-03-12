@@ -22,5 +22,8 @@
     fd
     ripgrep
     wl-clipboard
+    unzip
+    unrar
+    p7zip
   ];
 }
