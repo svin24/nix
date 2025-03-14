@@ -1,8 +1,6 @@
 {pkgs, ...}: {
   nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
-    prismlauncher
-    retroarch-bare
     steam-devices-udev-rules # this guy right here
   ];
   programs.gamescope = {

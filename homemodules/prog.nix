@@ -25,7 +25,9 @@
     nextcloud-client
     unityhub
     discord
-    shadps4
+    mullvad-browser
+    kdePackages.kdenlive
+    libreoffice
 
     qview
     mpv

@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   virtualisation = {
     podman = {
       enable = true;
@@ -16,3 +15,4 @@
     distrobox
   ];
 }
+

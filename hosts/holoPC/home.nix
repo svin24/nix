@@ -11,6 +11,7 @@
     #../../homemodules/hyprland.nix
     #../../homemodules/wmExtras.nix
     ../../homemodules/prog.nix
+    ../../homemodules/games.nix
     ../../homemodules/helix.nix
     #../../homemodules/alacritty.nix
     ../../homemodules/kitty.nix

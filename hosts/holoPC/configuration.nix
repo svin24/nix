@@ -16,6 +16,7 @@
     ../../modules/nvf.nix
     ../../modules/fonts.nix
     ../../modules/aagl.nix
+    ../../modules/podman.nix
     inputs.home-manager.nixosModules.default
   ];
 
@@ -26,7 +27,17 @@
     optimise.dates = ["weekly"];
   };
 
-  networking.hostName = "HoloPC";
+  # Networking
+  networking = {
+    hostName = "HoloPC";
+
+    networkmanager.enable = true;
+    # Open ports in the firewall.
+    # networking.firewall.allowedTCPPorts = [ ... ];
+    # networking.firewall.allowedUDPPorts = [ ... ];
+    # Or disable the firewall altogether.
+    firewall.enable = true;
+  };
 
   # Bootloader
   boot = {
@@ -64,7 +75,6 @@
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.android_sdk.accept_license = true;
   # Enable networking
-  networking.networkmanager.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Athens";
@@ -204,11 +214,11 @@
   #   randomizedDelaySec = "45min";
   # };
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
+  #services.sunshine = {
+  #  enable = true;
+  #  autoStart = true;
+  #  capSysAdmin = true; # only needed for Wayland -- omit this when using with Xorg
+  #  openFirewall = true;
+  #};
   system.stateVersion = "25.05"; # Did you read the comment?
 }

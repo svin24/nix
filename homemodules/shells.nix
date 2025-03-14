@@ -5,6 +5,7 @@ _: let
   '';
   sessionVar = {
     GOPATH = "$HOME/.go";
+    NIXPKGS_ALLOW_UNFREE = 1;
   };
 in {
   programs = {
