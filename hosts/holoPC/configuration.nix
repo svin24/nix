@@ -10,11 +10,10 @@
     ./hardware-configuration.nix
     ../../modules/base.nix
     ../../modules/kde.nix
-    #../../modules/nix-ld.nix
     ../../modules/syspkg.nix
     ../../modules/games.nix
     ../../modules/nvf.nix
-    ../../modules/podman.nix
+    ../../modules/virtualisation.nix
     inputs.home-manager.nixosModules.default
   ];
 

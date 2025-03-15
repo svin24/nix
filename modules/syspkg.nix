@@ -94,6 +94,8 @@ in {
       libreoffice
       mpv
       zathura
+
+      vscode
     ]
     ++ blenderPackages;
 }
