@@ -14,8 +14,6 @@
     ../../modules/syspkg.nix
     ../../modules/games.nix
     ../../modules/nvf.nix
-    ../../modules/fonts.nix
-    ../../modules/aagl.nix
     ../../modules/podman.nix
     inputs.home-manager.nixosModules.default
   ];

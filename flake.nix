@@ -26,7 +26,7 @@
     fh,
     nvf,
     aagl,
-    blender-bin,
+    #blender-bin,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -40,7 +40,6 @@
           ./hosts/hpx360/configuration.nix
           nvf.nixosModules.default
           inputs.home-manager.nixosModules.default
-          {environment.systemPackages = [fh.packages.x86_64-linux.default];}
         ];
       };
       # PC
@@ -52,11 +51,7 @@
           inputs.home-manager.nixosModules.default
           {
             imports = [aagl.nixosModules.default];
-            nix.settings = aagl.nixConfig; # Set up Cachix
-            environment.systemPackages = [
-              fh.packages.x86_64-linux.default
-              #blender-bin.packages.x86_64-linux.blender_3_6
-            ];
+            nix.settings = aagl.nixConfig;
           }
         ];
       };

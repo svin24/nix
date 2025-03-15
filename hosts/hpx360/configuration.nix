@@ -5,17 +5,13 @@
   ...
 }: {
   imports = [
-    
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/base.nix
     ../../modules/kde.nix
-    #../../modules/nix-ld.nix
     ../../modules/syspkg.nix
     ../../modules/games.nix
     ../../modules/nvf.nix
-    ../../modules/fonts.nix
-    #../../modules/aagl.nix
     inputs.home-manager.nixosModules.default
   ];
 

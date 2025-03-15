@@ -8,13 +8,7 @@
   imports = [
     ../../homemodules/theming.nix
     ../../homemodules/shells.nix
-    #../../homemodules/hyprland.nix
-    #../../homemodules/wmExtras.nix
-    ../../homemodules/prog.nix
-    #../../homemodules/helix.nix
-    #../../homemodules/alacritty.nix
     ../../homemodules/kitty.nix
-    #../../homemodules/obs.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
