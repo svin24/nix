@@ -24,8 +24,8 @@
     home-manager,
     nvf,
     aagl,
-    blender-bin,
-    fh,
+    #blender-bin,
+    #fh,
     ...
   } @ inputs: let
     system = "x86_64-linux";
