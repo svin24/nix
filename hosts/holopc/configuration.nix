@@ -26,7 +26,7 @@
 
   # Networking
   networking = {
-    hostName = "holopc";
+    hostName = "Holopc";
 
     networkmanager.enable = true;
     # Open ports in the firewall.
@@ -142,7 +142,7 @@
   users = {
     users.john = {
       isNormalUser = true;
-      description = "John Iliopoulos";
+      description = "John";
       extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd" "adbusers"];
       subUidRanges = [
         {
