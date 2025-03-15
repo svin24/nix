@@ -5,10 +5,10 @@
   ...
 }: let
   blenderVersions = [
-    {
-      version = "3_6";
-      pkg = inputs.blender-bin.packages.x86_64-linux.blender_3_6;
-    }
+    # {
+    #   version = "3_6";
+    #   pkg = inputs.blender-bin.packages.x86_64-linux.blender_3_6;
+    # }
     {
       version = "4_3";
       pkg = inputs.blender-bin.packages.x86_64-linux.blender_4_3;
