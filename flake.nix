@@ -14,11 +14,14 @@
       url = "github:ezKEa/aagl-gtk-on-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    fh.url = "https://flakehub.com/f/DeterminateSystems/fh/*.tar.gz";
   };
 
   outputs = {
     self,
     nixpkgs,
+    fh,
     nvf,
     aagl,
     ...
@@ -34,6 +37,7 @@
           ./hosts/hpx360/configuration.nix
           nvf.nixosModules.default
           inputs.home-manager.nixosModules.default
+          {environment.systemPackages = [fh.packages.x86_64-linux.default];}
         ];
       };
       # PC
@@ -46,6 +50,7 @@
           {
             imports = [aagl.nixosModules.default];
             nix.settings = aagl.nixConfig; # Set up Cachix
+            environment.systemPackages = [fh.packages.x86_64-linux.default];
           }
         ];
       };

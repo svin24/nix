@@ -29,7 +29,7 @@
     kdePackages.kdenlive
     libreoffice
 
-    qview
+    #qview
     mpv
     zathura
   ];

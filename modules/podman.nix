@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  blender-bin,
+  ...
+}: {
   virtualisation = {
     podman = {
       enable = true;
@@ -11,8 +15,7 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    distrobox
+  environment.systemPackages = [
+    pkgs.distrobox
   ];
 }
-
