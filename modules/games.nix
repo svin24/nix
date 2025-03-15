@@ -18,10 +18,6 @@
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
     };
-    # Mihoyo
-    anime-game-launcher.enable = true;
-    honkers-railway-launcher.enable = true;
-    sleepy-launcher.enable = true;
   };
 
   services.udev.extraRules = ''
