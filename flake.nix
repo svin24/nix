@@ -2,6 +2,8 @@
   description = "Nixos config flake";
 
   inputs = {
+    blender-bin.url = "https://flakehub.com/f/edolstra/blender-bin/*.tar.gz";
+
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nvf.url = "github:notashelf/nvf";
 
@@ -24,6 +26,7 @@
     fh,
     nvf,
     aagl,
+    blender-bin,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -50,7 +53,10 @@
           {
             imports = [aagl.nixosModules.default];
             nix.settings = aagl.nixConfig; # Set up Cachix
-            environment.systemPackages = [fh.packages.x86_64-linux.default];
+            environment.systemPackages = [
+              fh.packages.x86_64-linux.default
+              #blender-bin.packages.x86_64-linux.blender_3_6
+            ];
           }
         ];
       };

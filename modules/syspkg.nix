@@ -4,27 +4,27 @@
   ...
 }: {
   # global packages
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = [
     # General
-    fastfetch
-    cachix
-    wget
+    pkgs.fastfetch
+    pkgs.cachix
+    pkgs.wget
     #ffmpeg-full
     #yt-dlp
-    psmisc
-    usbutils
-    htop
-    direnv
+    pkgs.psmisc
+    pkgs.usbutils
+    pkgs.htop
+    pkgs.direnv
     #findutils
     #busybox
-    uutils-coreutils-noprefix
-    tmux
-    fd
-    ripgrep
-    wl-clipboard
-    unzip
-    unrar
-    p7zip
-    nano #just in case
+    pkgs.uutils-coreutils-noprefix
+    pkgs.tmux
+    pkgs.fd
+    pkgs.ripgrep
+    pkgs.wl-clipboard
+    pkgs.unzip
+    pkgs.unrar
+    pkgs.p7zip
+    pkgs.nano
   ];
 }

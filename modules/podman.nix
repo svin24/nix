@@ -1,8 +1,4 @@
-{
-  pkgs,
-  blender-bin,
-  ...
-}: {
+{pkgs, ...}: {
   virtualisation = {
     podman = {
       enable = true;
