@@ -12,6 +12,7 @@
     ../../modules/kde.nix
     ../../modules/syspkg.nix
     ../../modules/games.nix
+    ../../modules/aagl.nix
     ../../modules/nvf.nix
     ../../modules/virtualisation.nix
     inputs.home-manager.nixosModules.default
