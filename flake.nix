@@ -50,7 +50,7 @@
       };
   in {
     nixosConfigurations = {
-      holo360 = mkSystem "holox360" [];
+      holox360 = mkSystem "holox360" [];
 
       holopc = mkSystem "holopc" [
         {
