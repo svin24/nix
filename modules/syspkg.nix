@@ -67,10 +67,12 @@ in {
       fd
       ripgrep
       wl-clipboard
+      tree
+      pciutils
+      lshw
       unzip
       unrar
       p7zip
-      tree
       inputs.fh.packages.x86_64-linux.default
 
       # programming
