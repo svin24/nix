@@ -27,7 +27,7 @@
 
   # Networking
   networking = {
-    hostName = "Holopc";
+    hostName = "holopc";
 
     networkmanager.enable = true;
     # Open ports in the firewall.
