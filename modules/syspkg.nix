@@ -80,6 +80,7 @@ in {
       gcc
       clang-tools
       lldb
+      meson
       zig
       zls
       cargo
