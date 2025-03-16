@@ -14,6 +14,7 @@
     adb.enable = true;
     zsh.enable = true;
     obs-studio.enable = true;
+    kdeconnect.enable = true;
   };
 
   # user base

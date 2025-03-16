@@ -76,12 +76,15 @@ in {
       inputs.fh.packages.x86_64-linux.default
 
       # programming
+      clang
+      gcc
       clang-tools
       lldb
       zig
       zls
       cargo
       rust-analyzer
+      rustc
       deno
 
       # graphical
@@ -92,6 +95,7 @@ in {
       unityhub
       discord
       mullvad-browser
+      brave
       kdePackages.kdenlive
       libreoffice
       mpv
