@@ -13,6 +13,7 @@
       enable = true;
       capSysNice = true;
     };
+    gamemode.enable = true;
     steam = {
       enable = true;
       remotePlay.openFirewall = true;
