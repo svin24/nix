@@ -43,6 +43,7 @@ in {
         debugger = {
           nvim-dap.enable = true;
         };
+        filetree.neo-tree.enable = true;
 
         withNodeJs = true;
         languages = {

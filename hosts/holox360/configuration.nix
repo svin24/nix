@@ -131,7 +131,7 @@
   users = {
     users.john = {
       isNormalUser = true;
-      description = "John";
+      description = "John Iliopoulos";
       extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd" "adbusers"];
       subUidRanges = [
         {

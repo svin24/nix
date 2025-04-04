@@ -9,10 +9,10 @@
     #   version = "3_6";
     #   pkg = inputs.blender-bin.packages.x86_64-linux.blender_3_6;
     # }
-    {
-      version = "4_3";
-      pkg = inputs.blender-bin.packages.x86_64-linux.blender_4_3;
-    }
+    #{
+    #  version = "4_3";
+    #  pkg = inputs.blender-bin.packages.x86_64-linux.blender_4_3;
+    #}
   ];
 
   # Function to create a CLI binary and .desktop file for each version
@@ -101,6 +101,7 @@ in {
       libreoffice
       mpv
       zathura
+      kitty
     ]
     ++ blenderPackages;
 }

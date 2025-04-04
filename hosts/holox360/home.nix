@@ -7,8 +7,8 @@
   # manage.
   imports = [
     ../../homemodules/theming.nix
-    ../../homemodules/shells.nix
-    ../../homemodules/kitty.nix
+    ../../homemodules/shell.nix
+    ../../homemodules/term.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
