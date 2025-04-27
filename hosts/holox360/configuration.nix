@@ -8,10 +8,11 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/base.nix
-    ../../modules/kde.nix
+    #../../modules/kde.nix
     ../../modules/syspkg.nix
-    ../../modules/games.nix
-    ../../modules/nvf.nix
+    ../../modules/hyprland.nix
+    #../../modules/games.nix
+    #../../modules/nvf.nix
     inputs.home-manager.nixosModules.default
   ];
 

@@ -49,7 +49,7 @@ in
         eval "$(ssh-agent -s)"
         ssh-add ~/.ssh/id_git
       '';
-      initExtra = ''
+      initContent = ''
         autoload -U promptinit && promptinit && prompt suse && setopt prompt_sp
       '';
       sessionVariables = sessionVar;

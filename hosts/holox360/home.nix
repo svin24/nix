@@ -9,6 +9,8 @@
     ../../homemodules/theming.nix
     ../../homemodules/shell.nix
     ../../homemodules/term.nix
+    ../../homemodules/helix.nix
+    ../../homemodules/hyprland.nix
   ];
 
   nixpkgs.config.allowUnfree = true;

@@ -74,6 +74,7 @@ in {
       unrar
       p7zip
       inputs.fh.packages.x86_64-linux.default
+      helix
 
       # programming
       clang
