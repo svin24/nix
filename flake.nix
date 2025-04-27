@@ -8,7 +8,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    #nvf.url = "github:notashelf/nvf";
+    nvf.url = "github:notashelf/nvf";
     aagl = {
       url = "github:ezKEa/aagl-gtk-on-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,7 +22,7 @@
     self,
     nixpkgs,
     home-manager,
-    #nvf,
+    nvf,
     aagl,
     #blender-bin,
     #fh,
@@ -33,7 +33,7 @@
 
     # Common modules shared across hosts
     commonModules = [
-      #nvf.nixosModules.default
+      nvf.nixosModules.default
       home-manager.nixosModules.default
     ];
 

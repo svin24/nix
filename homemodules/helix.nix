@@ -27,25 +27,25 @@ in {
         nixd = {
           command = getExe pkgs.nixd;
           config.nixd = {
-            formatting.command = ["${getExe pkgs.alejandra}"];
+            formatting.command = [ "${getExe pkgs.alejandra}" ];
           };
         };
         nil = {
           command = getExe pkgs.nil;
         };
-        marksman = {
-          command = getExe pkgs.marksman;
-          args = ["server"];
-        };
-        mpls = {
-          command = getExe pkgs.mpls;
-          args = [
-            "--dark-mode"
-            "--enable-footnotes"
-            "--enable-wikilinks"
-            "--enable-emoji"
-          ];
-        };
+        #        marksman = {
+        #          command = getExe pkgs.marksman;
+        #          args = [ "server" ];
+        #        };
+        #        mpls = {
+        #          command = getExe pkgs.mpls;
+        #          args = [
+        #            "--dark-mode"
+        #            "--enable-footnotes"
+        #            "--enable-wikilinks"
+        #            "--enable-emoji"
+        #          ];
+        #        };
       };
       language = [
         {
@@ -56,13 +56,13 @@ in {
           ];
           auto-format = true;
         }
-        {
-          name = "markdown";
-          language-servers = [
-            "marksman"
-            "mpls"
-          ];
-        }
+        #        {
+        #          name = "markdown";
+        #          language-servers = [
+        #            "marksman"
+        #            "mpls"
+        #          ];
+        #        }
       ];
     };
   };

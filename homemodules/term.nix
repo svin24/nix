@@ -13,7 +13,6 @@
       term = "xterm-256color";
       remember_window_size = false;
     };
-    #shellIntegration.enableZshIntegration = true;
     extraConfig = ''
       color0 #181818
       color1 #f43841

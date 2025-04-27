@@ -94,15 +94,11 @@ in {
       krita
       scanmem
       nextcloud-client
-      unityhub
-      discord
-      mullvad-browser
-      brave
-      kdePackages.kdenlive
-      libreoffice
+      #mullvad-browser
+      #brave
+      #kdePackages.kdenlive
       mpv
-      zathura
-      kitty
+      vscode
     ]
     ++ blenderPackages;
 }

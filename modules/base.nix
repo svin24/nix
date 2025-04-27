@@ -15,6 +15,7 @@
     #zsh.enable = true;
     obs-studio.enable = true;
     kdeconnect.enable = true;
+    nano.enable = false;
   };
 
   # user base

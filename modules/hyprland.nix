@@ -1,8 +1,12 @@
 {pkgs, ...}: {
+  xdg.portal = {
+    enable = true;
+    extraPortals = [pkgs.kdePackages.xdg-desktop-portal-kde];
+    xdgOpenUsePortal = true;
+  };
   services = {
     hypridle.enable = true;
-    displayManager.sddm.enable = true;
-    displayManager.sddm.wayland.enable = true;
+    greetd.enable = true;
   };
   programs = {
     hyprland = {
@@ -12,6 +16,7 @@
     };
     iio-hyprland.package = true;
     hyprlock.enable = true;
+    regreet.enable = true;
   };
 
   environment.systemPackages = with pkgs; [
