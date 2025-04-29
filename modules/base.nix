@@ -10,6 +10,7 @@
     inter-nerdfont
     nerd-fonts.ubuntu-sans
     nerd-fonts.ubuntu-mono
+    nerd-fonts.noto
     ibm-plex
   ];
 
