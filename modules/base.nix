@@ -7,6 +7,10 @@
     liberation_ttf
     fira-code
     fira-code-symbols
+    inter-nerdfont
+    nerd-fonts.ubuntu-sans
+    nerd-fonts.ubuntu-mono
+    ibm-plex
   ];
 
   programs = {
