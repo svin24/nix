@@ -29,5 +29,6 @@
     rofi-wayland
     lxqt.pavucontrol-qt
     vanilla-dmz
+    sxiv
   ];
 }

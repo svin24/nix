@@ -12,6 +12,7 @@
     nerd-fonts.ubuntu-mono
     nerd-fonts.noto
     ibm-plex
+    cascadia-code
   ];
 
   programs = {

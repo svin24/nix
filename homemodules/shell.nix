@@ -1,11 +1,9 @@
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   sessionVar = {
     GOPATH = "$HOME/.go";
     NIXPKGS_ALLOW_UNFREE = "1";
   };
-in
-{
+in {
   home = {
     sessionPath = [
       "$HOME/.go/bin/"
@@ -24,14 +22,16 @@ in
     };
   };
 
+  programs.ssh= {
+    enable = true;
+    addKeysToAgent = "yes";
+  };
+
   programs = {
     bash = {
       enable = true;
       package = pkgs.emptyDirectory;
-      profileExtra = ''
-        eval "$(ssh-agent -s)"
-        ssh-add ~/.ssh/id_git
-      '';
+
       sessionVariables = sessionVar;
       bashrcExtra = ''
         # Custom prompt
@@ -45,10 +45,7 @@ in
       autocd = true;
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
-      profileExtra = ''
-        eval "$(ssh-agent -s)"
-        ssh-add ~/.ssh/id_git
-      '';
+
       initContent = ''
         autoload -U promptinit && promptinit && prompt suse && setopt prompt_sp
       '';

@@ -75,6 +75,8 @@ in {
       p7zip
       inputs.fh.packages.x86_64-linux.default
       helix
+      fastfetch
+      sxiv
 
       # programming
       clang

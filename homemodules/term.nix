@@ -118,41 +118,41 @@
     };
   };
 
-  programs.fastfetch = {
-    enable = true;
-    package = pkgs.emptyDirectory;
-    settings = {
-      logo = {
-        type = "small";
-        padding = {
-          right = 1;
-        };
-      };
-      display = {
-        size = {
-          binaryPrefix = "si";
-        };
-        separator = "  ";
-      };
-      modules = [
-        "title"
-        "separator"
-        "packages"
-        "uptime"
-        "disk"
-        {
-          type = "datetime";
-          key = "Date";
-          format = "{1}-{3}-{11}";
-        }
-        {
-          type = "datetime";
-          key = "Time";
-          format = "{14}:{17}:{20}";
-        }
-      ];
-    };
-  };
+  #programs.fastfetch = {
+  #  enable = true;
+  #  package = pkgs.emptyDirectory;
+  #  settings = {
+  #    logo = {
+  #      type = "small";
+  #      padding = {
+  #        right = 1;
+  #      };
+  #    };
+  #    display = {
+  #      size = {
+  #        binaryPrefix = "si";
+  #      };
+  #      separator = "  ";
+  #    };
+  #    modules = [
+  #      "title"
+  #      "separator"
+  #      "packages"
+  #      "uptime"
+  #      "disk"
+  #      {
+  #        type = "datetime";
+  #        key = "Date";
+  #        format = "{1}-{3}-{11}";
+  #      }
+  #      {
+  #        type = "datetime";
+  #        key = "Time";
+  #        format = "{14}:{17}:{20}";
+  #      }
+  #    ];
+  #  };
+  #};
   # konsole
   home.file.".local/share/konsole/gruber-darker.colorscheme".text = ''
     [General]
