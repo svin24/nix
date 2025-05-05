@@ -75,6 +75,7 @@ in {
       inputs.fh.packages.x86_64-linux.default
       helix
       nsxiv
+      efibootmgr
 
       # programming
       clang

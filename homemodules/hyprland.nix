@@ -74,7 +74,7 @@
       "$nrun" = "rofi -show run";
       "$drun" = "rofi -show drun";
       "$emoji" = "~/.config/scripts/bemoji";
-      "$terminal" = "kitty";
+      "$terminal" = "${pkgs.ghostty}/bin/ghostty";
       "$fileManager" = "$terminal -e lf";
       "$screenshot" = "hyprshot -z -m region -o ~/Screenshots";
 

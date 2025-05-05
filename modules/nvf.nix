@@ -46,8 +46,8 @@ in {
         #filetree.neo-tree.enable = true;
 
         withNodeJs = true;
+        lsp.enable = true;
         languages = {
-          enableLSP = true;
           enableFormat = true;
           enableDAP = true;
           enableExtraDiagnostics = true;

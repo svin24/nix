@@ -21,7 +21,7 @@
 
   environment.systemPackages = with pkgs; [
     hyprshot
-    alacritty
+    ghostty
     waybar
     mako
     swaybg
@@ -29,6 +29,6 @@
     rofi-wayland
     lxqt.pavucontrol-qt
     vanilla-dmz
-    sxiv
+    nsxiv
   ];
 }

@@ -5,8 +5,8 @@
 
     retroarch-bare
     prismlauncher
-    shadps4
-    xivlauncher
+    #shadps4
+    #xivlauncher
   ];
   programs = {
     gamescope = {
