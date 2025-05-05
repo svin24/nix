@@ -100,6 +100,7 @@ in {
       kdePackages.kdenlive
       mpv
       vscode
+      stremio
     ]
     ++ blenderPackages;
 }

@@ -23,6 +23,14 @@
     obs-studio.enable = true;
     kdeconnect.enable = true;
     nano.enable = false;
+    ssh = {
+      startAgent = true;
+      enableAskPassword = true;
+    };
+  };
+
+  environment.variables = {
+    SSH_ASKPASS_REQUIRE = "prefer";
   };
 
   # for pipewire

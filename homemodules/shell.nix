@@ -22,7 +22,7 @@ in {
     };
   };
 
-  programs.ssh= {
+  programs.ssh = {
     enable = true;
     addKeysToAgent = "yes";
   };
