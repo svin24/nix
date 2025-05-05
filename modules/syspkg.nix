@@ -55,7 +55,6 @@ in {
       # terminal
       ffmpeg-full
       yt-dlp
-      fastfetch
       cachix
       wget
       psmisc
@@ -75,8 +74,7 @@ in {
       p7zip
       inputs.fh.packages.x86_64-linux.default
       helix
-      fastfetch
-      sxiv
+      nsxiv
 
       # programming
       clang
@@ -96,9 +94,10 @@ in {
       krita
       scanmem
       nextcloud-client
-      #mullvad-browser
-      #brave
-      #kdePackages.kdenlive
+      mullvad-browser
+      mullvad-vpn
+      brave
+      kdePackages.kdenlive
       mpv
       vscode
     ]

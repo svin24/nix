@@ -27,7 +27,7 @@ in {
         nixd = {
           command = getExe pkgs.nixd;
           config.nixd = {
-            formatting.command = [ "${getExe pkgs.alejandra}" ];
+            formatting.command = ["${getExe pkgs.alejandra}"];
           };
         };
         nil = {

@@ -1,4 +1,5 @@
 {pkgs, ...}: {
+  #fonts
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
@@ -24,6 +25,37 @@
     nano.enable = false;
   };
 
+  # for pipewire
+  security.rtkit.enable = true;
+
+  services = {
+    # SERVICES
+    printing.enable = true;
+    pulseaudio.enable = false;
+    xserver = {
+      enable = true;
+      xkb = {
+        layout = "us,gr";
+        variant = "";
+        options = "grp:alt_shift_toggle";
+      };
+      excludePackages = with pkgs; [
+        xterm
+      ];
+    };
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      #jack.enable = true;
+      #media-session.enable = true;
+    };
+    # possibly needed for portals
+    flatpak.enable = true;
+
+    mullvad-vpn.enable = true;
+  };
   # user base
   #users.defaultUserShell = pkgs.zsh;
 }

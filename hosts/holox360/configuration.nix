@@ -80,42 +80,6 @@
     LC_TIME = "el_GR.UTF-8";
   };
 
-  # for pipewire
-  security.rtkit.enable = true;
-
-  services = {
-    # SERVICES
-    printing.enable = true;
-    pulseaudio.enable = false;
-    xserver = {
-      enable = true;
-      xkb = {
-        layout = "us,gr";
-        variant = "";
-        options = "grp:alt_shift_toggle";
-      };
-      excludePackages = with pkgs; [
-        xterm
-      ];
-    };
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-      #jack.enable = true;
-      #media-session.enable = true;
-    };
-    # possibly needed for portals
-    flatpak.enable = true;
-  };
-
-  # programs.neovim = {
-  #   enable = true;
-  #   vimAlias = true;
-  #   viAlias = true;
-  # };
-
   # BLUETOOTH
   hardware.bluetooth = {
     enable = true;
