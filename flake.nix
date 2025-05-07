@@ -35,6 +35,7 @@
     commonModules = [
       nvf.nixosModules.default
       home-manager.nixosModules.default
+      aagl.nixosModules.default
     ];
 
     # Helper function to create a NixOS system
@@ -51,13 +52,7 @@
   in {
     nixosConfigurations = {
       holox360 = mkSystem "holox360" [];
-
-      holopc = mkSystem "holopc" [
-        {
-          imports = [aagl.nixosModules.default];
-          nix.settings = aagl.nixConfig;
-        }
-      ];
+      holopc = mkSystem "holopc" [];
     };
   };
 }

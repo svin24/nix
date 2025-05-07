@@ -17,6 +17,7 @@
   ];
 
   programs = {
+    nh.enable = true;
     # basic programs
     adb.enable = true;
     #zsh.enable = true;

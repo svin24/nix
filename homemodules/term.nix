@@ -7,6 +7,7 @@
         "ctrl+h=goto_split:left"
         "ctrl+l=goto_split:right"
       ];
+      gtk-single-instance = true;
     };
   };
 
