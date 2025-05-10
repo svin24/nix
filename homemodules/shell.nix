@@ -1,4 +1,7 @@
 {pkgs, ...}: let
+  profileExt = ''
+    ssh-add ~/.ssh/id_git
+  '';
   sessionVar = {
     GOPATH = "$HOME/.go";
     NIXPKGS_ALLOW_UNFREE = "1";
@@ -30,8 +33,7 @@ in {
   programs = {
     bash = {
       enable = true;
-      package = pkgs.emptyDirectory;
-
+      profileExtra = profileExt;
       sessionVariables = sessionVar;
       bashrcExtra = ''
         # Custom prompt
