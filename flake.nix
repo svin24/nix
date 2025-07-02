@@ -3,7 +3,8 @@
 
   # Inputs
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,6 +21,7 @@
   # Outputs
   outputs = {
     self,
+    determinate,
     nixpkgs,
     home-manager,
     nvf,
@@ -33,6 +35,7 @@
 
     # Common modules shared across hosts
     commonModules = [
+      determinate.nixosModules.default
       nvf.nixosModules.default
       home-manager.nixosModules.default
       aagl.nixosModules.default
