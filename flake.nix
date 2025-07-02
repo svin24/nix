@@ -51,7 +51,7 @@
       };
   in {
     nixosConfigurations = {
-      holox360 = mkSystem "holox360" [];
+      voyager = mkSystem "voyager" [];
       holopc = mkSystem "holopc" [];
     };
   };

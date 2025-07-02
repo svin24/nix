@@ -21,7 +21,7 @@
     # basic programs
     adb.enable = true;
     #zsh.enable = true;
-    obs-studio.enable = true;
+    #obs-studio.enable = true;
     kdeconnect.enable = true;
     nano.enable = false;
     ssh = {

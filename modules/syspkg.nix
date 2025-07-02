@@ -78,17 +78,17 @@ in {
       efibootmgr
 
       # programming
-      clang
-      gcc
-      clang-tools
-      lldb
-      meson
-      zig
-      zls
-      cargo
-      rust-analyzer
-      rustc
-      deno
+      #clang
+      #gcc
+      #clang-tools
+      #lldb
+      #meson
+      #zig
+      #zls
+      #cargo
+      #rust-analyzer
+      #rustc
+      #deno
 
       # graphical
       qbittorrent

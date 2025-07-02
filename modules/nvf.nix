@@ -11,7 +11,6 @@
 in {
   # required for nice vim usage
   environment.systemPackages = with pkgs; [
-    wl-clipboard
     ripgrep
     fd
   ];
@@ -20,7 +19,8 @@ in {
     settings = {
       vim = {
         globals.mapleader = " ";
-        useSystemClipboard = true;
+        clipboard.enable=true;
+        clipboard.providers.wl-copy.enable= true;
         theme.enable = false;
         undoFile.enable = true;
 
@@ -54,13 +54,13 @@ in {
           enableTreesitter = true;
 
           nix.enable = true;
-          ts.enable = true;
+          #ts.enable = true;
           rust.enable = true;
-          html.enable = true;
-          markdown.enable = true;
-          zig.enable = true;
-          clang.enable = true;
-          lua.enable = true;
+          #html.enable = true;
+          #markdown.enable = true;
+          #zig.enable = true;
+          #clang.enable = true;
+          #lua.enable = true;
           go.enable = true;
         };
         # my plugin
