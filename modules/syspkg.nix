@@ -98,6 +98,7 @@ in {
       brave
       kdePackages.kdenlive
       mpv
+      alejandra
       stremio
     ]
     ++ blenderPackages;
