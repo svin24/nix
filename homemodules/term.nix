@@ -1,18 +1,4 @@
 {pkgs, ...}: {
-  programs.ghostty = {
-    enable = true;
-    settings = {
-      theme = "gruber-darker";
-      keybind = [
-        "ctrl+h=goto_split:left"
-        "ctrl+l=goto_split:right"
-      ];
-      gtk-single-instance = true;
-    };
-  };
-
-  programs.fastfetch.enable = true;
-
   #Konsole
   home.file.".local/share/konsole/gruber-darker.colorscheme".text = ''
     [General]

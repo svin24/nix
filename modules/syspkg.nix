@@ -94,7 +94,6 @@ in {
       krita
       scanmem
       nextcloud-client
-      mullvad-browser
       mullvad-vpn
       brave
       kdePackages.kdenlive

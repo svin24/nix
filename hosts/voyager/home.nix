@@ -35,6 +35,7 @@
       userEmail = "svin.mail.24@gmail.com";
     };
   };
+  programs.vscode.enable = true;
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
