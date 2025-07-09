@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   xdg.portal.config = {
     hyprland = {
       default = [
@@ -75,7 +76,7 @@
       "$drun" = "rofi -show drun";
       "$emoji" = "~/.config/scripts/bemoji";
       "$terminal" = "${pkgs.ghostty}/bin/ghostty";
-      "$fileManager" = "$terminal -e lf";
+      "$fileManager" = "$terminal -e ${pkgs.yazi}/bin/yazi";
       "$screenshot" = "hyprshot -z -m region -o ~/Screenshots";
 
       windowrule = [
@@ -279,7 +280,7 @@
           "hyprland/workspaces"
           "hyprland/window"
         ];
-        modules-center = [];
+        modules-center = [ ];
         modules-right = [
           "network"
           "hyprland/language"
@@ -362,7 +363,13 @@
           };
           "format-full" = "BAT:FULL";
           "format-charging" = "CHARGE:{capacity}%";
-          "format-icons" = ["" "" "" "" ""];
+          "format-icons" = [
+            ""
+            ""
+            ""
+            ""
+            ""
+          ];
           tooltip = true;
           "tooltip-format" = "Power draw: {power}W, Time: {time}, Health: {health}%";
           "tooltip-format-full" = "Fully charged ";
@@ -382,7 +389,10 @@
 
         backlight = {
           format = "DIS:{percent}%";
-          "format-icons" = ["" ""];
+          "format-icons" = [
+            ""
+            ""
+          ];
           tooltip = false;
           interval = 60;
         };
@@ -392,7 +402,10 @@
           "format-bluetooth" = "SND:{volume}%";
           "format-muted" = "NO SND";
           "format-icons" = {
-            default = ["" ""];
+            default = [
+              ""
+              ""
+            ];
           };
           "on-click" = "pavucontrol-qt";
           "on-click-middle" = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
@@ -517,39 +530,6 @@
       #pulseaudio.muted {
       	color: #f43841;
       }
-    '';
-  };
-
-  programs.lf = {
-    enable = true;
-    settings = {
-      preview = true;
-      hidden = true;
-      #drawbox = true;
-      #icons = true;
-      ignorecase = true;
-    };
-    extraConfig = let
-      previewer = pkgs.writeShellScriptBin "pv.sh" ''
-        file=$1
-        w=$2
-        h=$3
-        x=$4
-        y=$5
-
-        if [[ "$( ${pkgs.file}/bin/file -Lb --mime-type "$file")" =~ ^image ]]; then
-            kitty +kitten icat --silent --stdin no --transfer-mode file --place "''${w}x''${h}@''${x}x''${y}" "$file" < /dev/null > /dev/tty
-            exit 1
-        fi
-
-        ${pkgs.pistol}/bin/pistol "$file"
-      '';
-      cleaner = pkgs.writeShellScriptBin "clean.sh" ''
-        kitty +kitten icat --clear --stdin no --silent --transfer-mode file < /dev/null > /dev/tty
-      '';
-    in ''
-      set cleaner ${cleaner}/bin/clean.sh
-      set previewer ${previewer}/bin/pv.sh
     '';
   };
 }

@@ -1,11 +1,10 @@
 {
   self,
-  config,
   pkgs,
   #nixgl,
-  lib,
   ...
-}: {
+}:
+{
   #nixGL = {
   #  inherit (nixgl) packages;
   #  defaultWrapper = "mesa";
@@ -14,21 +13,26 @@
   #};
 
   imports = [
-    ./helix.nix
+    # Non Nix Home shell configuration
     ./shell.nix
-    ./term.nix
-    # ./hyprland.nix
+
+    # other things
+    ../homemodules/helix.nix
+    ../homemodules/termutils.nix
+    # ../homemodules/hyprland.nix
   ];
   home = {
     username = "john";
     homeDirectory = "/home/john";
     stateVersion = "25.05";
-    file = {};
-    sessionVariables = {};
+    file = { };
+    sessionVariables = { };
 
     packages = with pkgs; [
       devenv
       bluetuith
+      nixd
+      nixfmt-rfc-style
     ];
 
     # Theme configuration

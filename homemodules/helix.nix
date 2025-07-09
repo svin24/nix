@@ -1,10 +1,5 @@
+{ pkgs, lib, ... }:
 {
-  pkgs,
-  lib,
-  ...
-}: let
-  inherit (lib.meta) getExe;
-in {
   programs.helix = {
     enable = true;
     settings = {
@@ -24,13 +19,13 @@ in {
     languages = {
       language-server = {
         nixd = {
-          command = getExe pkgs.nixd;
+          command = "${pkgs.nixd}/bin/nixd";
           config.nixd = {
-            formatting.command = ["${getExe pkgs.alejandra}"];
+            formatting.command = [ "${pkgs.nixfmt-rfc-style}/bin/nixfmt" ];
           };
         };
         nil = {
-          command = getExe pkgs.nil;
+          command = "${pkgs.nil}/bin/nil";
         };
         #        marksman = {
         #          command = getExe pkgs.marksman;
