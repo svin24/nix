@@ -4,7 +4,6 @@
   pkgs,
   #nixgl,
   lib,
-  source,
   ...
 }: {
   #nixGL = {
@@ -15,10 +14,10 @@
   #};
 
   imports = [
-    "${source}/helix.nix"
-    "${source}/shell.nix"
-    "${source}/term.nix"
-    # "${source}/hyprland.nix"
+    ./helix.nix
+    ./shell.nix
+    ./term.nix
+    # ./hyprland.nix
   ];
   home = {
     username = "john";

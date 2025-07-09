@@ -63,9 +63,15 @@
         voyager = mkSystem "voyager" [ ];
         holopc = mkSystem "holopc" [ ];
       };
-      modules = [
-        "${self}/nixhome/home.nix"
-        { home.packages = [ nvf.packages.${system}.nvf ]; }
-      ];
+      homeConfigurations."john" = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = {
+          #inherit nixgl;
+        };
+        modules = [
+          "${self}/nixhome/home.nix"
+          { home.packages = [ nvf.packages.${system}.nvf ]; }
+        ];
+      };
     };
 }
