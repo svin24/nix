@@ -9,7 +9,8 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nvf.url = "github:notashelf/nvf";
+    # Personal nvf configuration flake
+    nvf.url = "github:svin24/nvf";
     aagl = {
       url = "github:ezKEa/aagl-gtk-on-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,9 +37,10 @@
     # Common modules shared across hosts
     commonModules = [
       determinate.nixosModules.default
-      nvf.nixosModules.default
+      #nvf.nixosModules.default
       home-manager.nixosModules.default
       aagl.nixosModules.default
+      {environment.systemPackages = [nvf.packages.${system}.nvf];}
     ];
 
     # Helper function to create a NixOS system

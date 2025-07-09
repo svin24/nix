@@ -9,7 +9,7 @@
     ../../homemodules/theming.nix
     ../../homemodules/shell.nix
     ../../homemodules/term.nix
-    #../../homemodules/helix.nix
+    ../../homemodules/helix.nix
   ];
 
   nixpkgs.config.allowUnfree = true;

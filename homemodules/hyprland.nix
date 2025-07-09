@@ -1,15 +1,4 @@
 {pkgs, ...}: {
-  programs.ghostty = {
-    enable = true;
-    settings = {
-      theme = "gruber-darker";
-      keybind = [
-        "ctrl+h=goto_split:left"
-        "ctrl+l=goto_split:right"
-      ];
-      gtk-single-instance = true;
-    };
-  };
   xdg.portal.config = {
     hyprland = {
       default = [

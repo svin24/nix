@@ -8,7 +8,6 @@ in {
   programs.helix = {
     enable = true;
     settings = {
-      theme = "gruber-darker";
       editor = {
         line-number = "relative";
         lsp.display-messages = true;

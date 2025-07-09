@@ -3,6 +3,7 @@
   environment.systemPackages = with pkgs; [
     steam-devices-udev-rules
 
+    bottles
     retroarch-bare
     prismlauncher
     #shadps4

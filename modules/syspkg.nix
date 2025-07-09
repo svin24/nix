@@ -77,6 +77,8 @@ in {
       efibootmgr
 
       # programming
+      evil-helix
+      nixd
       #clang
       #gcc
       #clang-tools
