@@ -20,44 +20,52 @@
   };
 
   # Outputs
-  outputs = {
-    self,
-    determinate,
-    nixpkgs,
-    home-manager,
-    nvf,
-    aagl,
-    #blender-bin,
-    #fh,
-    ...
-  } @ inputs: let
-    system = "x86_64-linux";
-    pkgs = nixpkgs.legacyPackages.${system};
+  outputs =
+    {
+      self,
+      determinate,
+      nixpkgs,
+      home-manager,
+      nvf,
+      aagl,
+      #blender-bin,
+      #fh,
+      ...
+    }@inputs:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
 
-    # Common modules shared across hosts
-    commonModules = [
-      determinate.nixosModules.default
-      #nvf.nixosModules.default
-      home-manager.nixosModules.default
-      aagl.nixosModules.default
-      {environment.systemPackages = [nvf.packages.${system}.nvf];}
-    ];
+      # Common modules shared across hosts
+      commonModules = [
+        determinate.nixosModules.default
+        #nvf.nixosModules.default
+        home-manager.nixosModules.default
+        aagl.nixosModules.default
+        { environment.systemPackages = [ nvf.packages.${system}.nvf ]; }
+      ];
 
-    # Helper function to create a NixOS system
-    mkSystem = hostName: extraModules:
-      nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
-        modules =
-          [
-            ./hosts/${hostName}/configuration.nix
-          ]
-          ++ commonModules
-          ++ extraModules;
+      # Helper function to create a NixOS system
+      mkSystem =
+        hostName: extraModules:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules =
+            [
+              ./hosts/${hostName}/configuration.nix
+            ]
+            ++ commonModules
+            ++ extraModules;
+        };
+    in
+    {
+      nixosConfigurations = {
+        voyager = mkSystem "voyager" [ ];
+        holopc = mkSystem "holopc" [ ];
       };
-  in {
-    nixosConfigurations = {
-      voyager = mkSystem "voyager" [];
-      holopc = mkSystem "holopc" [];
+      modules = [
+        "${self}/nixhome/home.nix"
+        { home.packages = [ nvf.packages.${system}.nvf ]; }
+      ];
     };
-  };
 }
