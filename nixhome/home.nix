@@ -1,5 +1,4 @@
 {
-  self,
   pkgs,
   #nixgl,
   ...
@@ -30,12 +29,9 @@
 
     packages = with pkgs; [
       devenv
-      bluetuith
       nixd
       nixfmt-rfc-style
     ];
-
-    # Theme configuration
   };
   manual.manpages.enable = true;
   news.display = "silent";

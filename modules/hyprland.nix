@@ -1,7 +1,8 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   xdg.portal = {
     enable = true;
-    extraPortals = [pkgs.kdePackages.xdg-desktop-portal-kde];
+    extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
     xdgOpenUsePortal = true;
   };
   services = {
@@ -12,7 +13,7 @@
     hyprland = {
       enable = true;
       xwayland.enable = true;
-      withUWSM = true;
+      withUWSM = false;
     };
     iio-hyprland.package = true;
     hyprlock.enable = true;

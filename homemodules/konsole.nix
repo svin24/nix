@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   #Konsole
   home.file.".local/share/konsole/gruber-darker.colorscheme".text = ''

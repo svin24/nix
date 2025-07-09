@@ -183,7 +183,6 @@
 
   programs.hyprlock = {
     enable = true;
-    package = null;
     settings = {
       background = [
         {
@@ -246,7 +245,6 @@
 
   services.mako = {
     enable = true;
-    package = pkgs.emptyDirectory;
     extraConfig = ''
       sort=-time
       default-timeout=5000
@@ -269,7 +267,6 @@
   };
   programs.waybar = {
     enable = true;
-    package = pkgs.emptyDirectory;
     settings = {
       mainBar = {
         layer = "top";
@@ -532,4 +529,18 @@
       }
     '';
   };
+
+  # additional packages
+  home.packages = with pkgs; [
+    hyprshot
+    ghostty
+    waybar
+    mako
+    swaybg
+    bluetuith
+    rofi-wayland
+    lxqt.pavucontrol-qt
+    vanilla-dmz
+    nsxiv
+  ];
 }

@@ -1,8 +1,7 @@
-{ pkgs, ... }:
+{ ... }:
 {
   programs.ghostty = {
-    enable = false;
-    package = pkgs.emptyDirectory;
+    enable = true;
     settings = {
       theme = "light:GitHub-Light-High-Contrast,dark:GitHub-Dark-High-Contrast";
       #font-size = 10;

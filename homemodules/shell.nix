@@ -1,4 +1,5 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   profileExt = ''
     ssh-add ~/.ssh/id_git
   '';
@@ -6,7 +7,8 @@
     GOPATH = "$HOME/.go";
     NIXPKGS_ALLOW_UNFREE = "1";
   };
-in {
+in
+{
   home = {
     sessionPath = [
       "$HOME/.go/bin/"
