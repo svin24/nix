@@ -15,6 +15,10 @@
     nerd-fonts.noto
     ibm-plex
     cascadia-code
+    terminus_font
+    terminus_font_ttf
+    nerd-fonts.jetbrains-mono
+    font-awesome
   ];
 
   programs = {

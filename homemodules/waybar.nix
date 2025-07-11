@@ -200,12 +200,12 @@
 
        #window {
        	color: #ffffff;
-       	background-color: #224488;
+       	background-color: inherit;
        	padding: 0px 0px 0px 6px;
        }
 
        window#waybar {
-       	background-color: #181818;
+       	background-color: #224488;
        }
 
        window#waybar.empty {

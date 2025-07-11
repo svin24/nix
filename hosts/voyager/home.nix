@@ -12,6 +12,7 @@
     ../../homemodules/helix.nix
     ../../homemodules/hyprland.nix
     ../../homemodules/ghostty.nix
+    ../../homemodules/vscode.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -37,7 +38,6 @@
       userEmail = "svin.mail.24@gmail.com";
     };
   };
-  programs.vscode.enable = true;
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;

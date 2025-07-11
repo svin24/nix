@@ -1,5 +1,8 @@
 { pkgs, ... }:
 {
+  imports = [
+    ./waybar.nix
+  ];
   xdg.portal.config = {
     hyprland = {
       default = [ "hyprland;gtk" ];
@@ -12,10 +15,11 @@
     enable = true;
     settings = {
       general = {
-        gaps_in = 2;
-        gaps_out = 2;
+        gaps_in = 0;
+        gaps_out = 0;
         border_size = 1;
-        "col.active_border" = "rgb(f5f5f5)";
+        "col.active_border" = "rgb(224488)";
+        "col.inactive_border" = "rgb(141414)";
         resize_on_border = false;
         layout = "master";
         allow_tearing = true;
@@ -30,7 +34,7 @@
       };
 
       decoration = {
-        rounding = 3;
+        rounding = 0;
         blur.enabled = true;
         shadow.enabled = true;
       };
@@ -63,8 +67,8 @@
 
       env = [
         "XCURSOR_THEME,Vanilla-DMZ"
-        "QT_QPA_PLATFORMTHEME,KDE"
-        "QT_STYLE_OVERRIDE,Breeze"
+        #"QT_QPA_PLATFORMTHEME,KDE"
+        #"QT_STYLE_OVERRIDE,Breeze"
         "XDG_SESSION_TYPE,wayland"
         "QT_QPA_PLATFORM,wayland"
         "QT_AUTO_SCREEN_SCALE_FACTOR,1"
@@ -72,12 +76,12 @@
         "CUR_TERMINAL,$terminal"
       ];
 
-      "$nrun" = "rofi -show run";
-      "$drun" = "rofi -show drun";
+      "$nrun" = "${pkgs.bemenu}/bin/bemenu-run";
+      "$drun" = "${pkgs.j4-dmenu-desktop}/bin/j4-dmenu-desktop --dmenu=\"${pkgs.bemenu}/bin/bemenu\"";
       "$emoji" = "~/.config/scripts/bemoji";
       "$terminal" = "${pkgs.ghostty}/bin/ghostty";
       "$fileManager" = "$terminal -e ${pkgs.yazi}/bin/yazi";
-      "$screenshot" = "hyprshot -z -m region -o ~/Screenshots";
+      "$screenshot" = "${pkgs.hyprshot}/bin/hyprshot -z -m region -o ~/Screenshots";
 
       windowrule = [
         "suppressevent maximize, class:.*"
@@ -124,15 +128,13 @@
         "$mainMod SHIFT, L, movewindow, r"
         "$mainMod SHIFT, K, movewindow, u"
         "$mainMod SHIFT, J, movewindow, d"
-        ",XF86MonBrightnessUP, exec, brightnessctl s 5%+"
-        ",XF86MonBrightnessDown, exec, brightnessctl s 5%-"
-        ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
-        ", XF86AudioLowerVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-"
-        ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        ", XF86AudioPlay, exec, playerctl play-pause"
-        ", XF86AudioNext, exec, playerctl next"
-        ", XF86AudioPrev, exec, playerctl previous"
-        ", XF86audiostop, exec, playerctl stop"
+        ", XF86AudioRaiseVolume, exec, ${pkgs.wireplumber}/bin/wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
+        ", XF86AudioLowerVolume, exec, ${pkgs.wireplumber}/bin/wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-"
+        ", XF86AudioMute, exec, ${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        ", XF86AudioPlay, exec, ${pkgs.playerctl}/bin/playerctl play-pause"
+        ", XF86AudioNext, exec, ${pkgs.playerctl}/bin/playerctl next"
+        ", XF86AudioPrev, exec, ${pkgs.playerctl}/bin/playerctl previous"
+        ", XF86audiostop, exec, ${pkgs.playerctl}/bin/playerctl stop"
         # Switch workspaces with mainMod + [0-9]
         "$mainMod, 1, workspace, 1"
         "$mainMod, 2, workspace, 2"
@@ -175,8 +177,8 @@
       ];
 
       bindel = [
-        ",XF86MonBrightnessUP, exec, brightnessctl s 5%+"
-        ",XF86MonBrightnessDown, exec, brightnessctl s 5%-"
+        ",XF86MonBrightnessUP, exec, ${pkgs.brightnessctl}/bin/brightnessctl s 5%+"
+        ",XF86MonBrightnessDown, exec, ${pkgs.brightnessctl}/bin/brightnessctl s 5%-"
       ];
     };
   };
@@ -222,7 +224,7 @@
           bothlock_color = -1;
           invert_numlock = false;
           font_size = 16;
-          font_family = "Noto Sans";
+          font_family = "JetBrainsMono NF";
           position = "0, -20";
           halign = "center";
           valign = "center";
@@ -234,7 +236,7 @@
           text = "cmd[update:1000] echo \"<span>$(date \"+%A %d/%m %H:%M\")</span>\"";
           color = "rgb(f5f5f5)";
           font_size = 25;
-          font_family = "Noto Sans";
+          font_family = "JetBrainsMono NF";
           position = "0, 80";
           halign = "center";
           valign = "center";
@@ -248,7 +250,7 @@
     extraConfig = ''
       sort=-time
       default-timeout=5000
-      font=Noto Sans Mono 11
+      font=JetBrainsMono NF 12
       layer=overlay
       anchor=top-right
       background-color=#181818
@@ -265,307 +267,46 @@
       default-timeout=0
     '';
   };
-  programs.waybar = {
-    enable = true;
-    settings = {
-      mainBar = {
-        layer = "top";
-        position = "bottom";
-        height = 26;
-
-        modules-left = [
-          "hyprland/workspaces"
-          "hyprland/window"
-        ];
-        modules-center = [ ];
-        modules-right = [
-          "network"
-          "hyprland/language"
-          "backlight"
-          "pulseaudio"
-          "power-profiles-daemon"
-          "idle_inhibitor"
-          "battery"
-          "clock"
-          "tray"
-        ];
-
-        "hyprland/workspaces" = {
-          format = "{id}";
-        };
-
-        "hyprland/window" = {
-          format = "{}";
-          "max-length" = 150;
-        };
-
-        tray = {
-          "icon-size" = 16;
-          spacing = 8;
-        };
-
-        clock = {
-          format = "{:%d/%m %H:%M}";
-          interval = 30;
-          "tooltip-format" = "<tt><small>{calendar}</small></tt>";
-          calendar = {
-            mode = "year";
-            "mode-mon-col" = 3;
-            "weeks-pos" = "right";
-            "on-scroll" = 1;
-            "on-click-right" = "mode";
-            format = {
-              months = "<span>{}</span>";
-              days = "<span>{}</span>";
-              weeks = "<span>W{}</span>";
-              weekdays = "<span>{}</span>";
-              today = "<span color='#f43841'><b><u>{}</u></b></span>";
-            };
-          };
-          actions = {
-            "on-click-right" = "mode";
-            "on-click-forward" = "tz_up";
-            "on-click-backward" = "tz_down";
-            "on-scroll-up" = "shift_up";
-            "on-scroll-down" = "shift_down";
-          };
-        };
-
-        "power-profiles-daemon" = {
-          format = "{icon}";
-          "format-icons" = {
-            default = "DEF";
-            performance = "PWR";
-            balanced = "BAL";
-            "power-saver" = "SAV";
-          };
-        };
-
-        "idle_inhibitor" = {
-          format = "IDLE:{icon}";
-          "format-icons" = {
-            activated = "OFF";
-            deactivated = "ON";
-          };
-          tooltip = true;
-          "tooltip-format-activated" = "Idle block Activated ";
-          "tooltip-format-deactivated" = "Idle block Deactivated ";
-        };
-
-        battery = {
-          format = "BAT:{capacity}%";
-          states = {
-            warning = 30;
-            critical = 10;
-          };
-          "format-full" = "BAT:FULL";
-          "format-charging" = "CHARGE:{capacity}%";
-          "format-icons" = [
-            ""
-            ""
-            ""
-            ""
-            ""
-          ];
-          tooltip = true;
-          "tooltip-format" = "Power draw: {power}W, Time: {time}, Health: {health}%";
-          "tooltip-format-full" = "Fully charged ";
-          interval = 30;
-        };
-
-        network = {
-          "format-ethernet" = "ETH";
-          "format-wifi" = "WIFI:{signalStrength}%";
-          "format-disconnected" = "NO NET";
-          "on-click" = "$CUR_TERMINAL -e nmtui";
-          "tooltip-format" = "{ifname} via {gwaddr}";
-          "tooltip-format-wifi" = "{essid} ({signalStrength}%) ";
-          "tooltip-format-ethernet" = "{ifname} ";
-          "tooltip-format-disconnected" = "Disconnected ";
-        };
-
-        backlight = {
-          format = "DIS:{percent}%";
-          "format-icons" = [
-            ""
-            ""
-          ];
-          tooltip = false;
-          interval = 60;
-        };
-
-        pulseaudio = {
-          format = "SND:{volume}%";
-          "format-bluetooth" = "SND:{volume}%";
-          "format-muted" = "NO SND";
-          "format-icons" = {
-            default = [
-              ""
-              ""
-            ];
-          };
-          "on-click" = "pavucontrol-qt";
-          "on-click-middle" = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-        };
-
-        "hyprland/language" = {
-          format = "KEY:{}";
-          "format-en" = "EN";
-          "format-gr" = "GR";
-          tooltip = false;
-        };
-      };
-    };
-    style = ''
-
-       * {
-       	font-family: "Noto Sans Mono";
-       	font-size: 10pt;
-       }
-
-       .modules-left {
-       /*	background-color: #181818;*/
-       }
-
-
-       .modules-right {
-       /*	background-color: #181818;*/
-       }
-
-       #workspaces {
-       }
-
-       #workspaces button {
-       	padding: 0px 6px 0px 6px;
-       	color: #f5f5f5;
-       	background-color: #181818;
-       	border-radius: 0;
-       }
-
-
-       #workspaces button.active {
-       	border-top: 1px solid #181818;
-       	border-right: 1px solid #181818;
-       	border-left: 1px solid #181818;
-       	border-bottom: 2px solid #f5f5f5;
-       	color: #f5f5f5;
-       	border-radius: 0;
-       }
-
-       #workspaces button:hover {
-       	border-top: 1px dotted #181818;
-       	border-right: 1px dotted #181818;
-       	border-left: 1px dotted #181818;
-       	border-bottom: 2px dotted #f5f5f5;
-       	border-radius: 0;
-       }
-
-       #window {
-       	color: #f5f5f5;
-       	background-color: inherit;
-       	padding: 0px 0px 0px 6px;
-       }
-
-       window#waybar {
-       	background-color: #181818;
-       }
-
-       window#waybar.empty {
-       	background-color: #181818;
-       }
-
-       /* weird padding rules */
-       #backlight,
-       #battery,
-       #pulseaudio,
-       #idle_inhibitor,
-       #language,
-       #network,
-       #clock,
-       #power-profiles-daemon{
-       	padding: 0px 6px 0px 6px;
-       	color: #f5f5f5;
-       	background-color: #181818
-       }
-       #tray {
-       	padding: 0px 0px 0px 6px;
-       	background-color: #181818
-       }
-
-       #pulseaudio.bluetooth {
-       	color: #73d836;
-       }
-
-       #battery.full{
-       	color: #73d836;
-       }
-
-       #battery.warning {
-       	color: #ffdd33;
-       }
-
-       #battery.critical {
-       	color: #f43841;
-       }
-
-       #network.disconnected {
-       	color: #f43841;
-      }
-
-      #idle_inhibitor.activated {
-      	color: #f43841;
-      }
-
-      #power-profiles-daemon.performance {
-      	color: #ffdd33;
-      }
-
-      #power-profiles-daemon.power-saver {
-      	color: #73d936;
-      }
-
-      #pulseaudio.muted {
-      	color: #f43841;
-      }
-    '';
-  };
 
   programs.bemenu = {
     enable = true;
     settings = {
-      center = true;
-      ignorecase = true;
+      i = true;
+      c = true;
+      single-instance = true;
       fork = true;
-      list = 10;
+      H = 22;
+      l = 10;
       W = 0.3;
-      tf = "#ECEFF4";
-      tb = "#4C566A";
-      fb = "#4C566A";
-      ff = "#ECEFF4";
-      nb = "#2E3440";
-      nf = "#ECEFF4";
-      hb = "#ECEFF4";
-      hf = "#2E3440";
-      ab = "#2E3440";
-      af = "#ECEFF4";
-      cb = "#ECEFF4";
-      fn = "Ubuntu Mono 12";
+      tf = "#FFFFFF";
+      tb = "#224488";
+      fb = "#224488";
+      ff = "#FFFFFF";
+      nb = "#141414";
+      nf = "#888888";
+      hb = "#FFFFFF";
+      hf = "#141414";
+      ab = "#141414";
+      af = "#888888";
+      cb = "#FFFFFF";
+      fn = "JetBrainsMono NF 12";
     };
   };
 
   # additional packages
   home.packages = with pkgs; [
     hyprshot
+    hyprpicker
+    j4-dmenu-desktop
+    bemenu
     ghostty
     waybar
     mako
     swaybg
     bluetuith
-    rofi-wayland
-    lxqt.pavucontrol-qt
     vanilla-dmz
     nsxiv
-    nerd-fonts.ubuntu-mono
-    font-awesome
+    kdePackages.dolphin
+    kdePackages.dolphin-plugins
   ];
 }

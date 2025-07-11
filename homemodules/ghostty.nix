@@ -3,7 +3,7 @@
   programs.ghostty = {
     enable = true;
     settings = {
-      theme = "light:GitHub-Light-High-Contrast,dark:GitHub-Dark-High-Contrast";
+      theme = "Dark Modern";
       #font-size = 10;
       keybind = [
         "ctrl+h=goto_split:left"
