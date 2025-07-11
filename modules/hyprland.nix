@@ -2,13 +2,16 @@
 {
   xdg.portal = {
     enable = true;
-    extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
+    #extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
     xdgOpenUsePortal = true;
   };
   services = {
     hypridle.enable = true;
     greetd.enable = true;
   };
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
+
   programs = {
     hyprland = {
       enable = true;
@@ -22,14 +25,7 @@
 
   environment.systemPackages = with pkgs; [
     hyprshot
-    ghostty
-    waybar
-    mako
-    swaybg
     bluetuith
-    rofi-wayland
-    lxqt.pavucontrol-qt
     vanilla-dmz
-    nsxiv
   ];
 }

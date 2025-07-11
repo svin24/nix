@@ -3,24 +3,28 @@
   pkgs,
   inputs,
   ...
-}: {
+}:
+{
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/base.nix
-    ../../modules/kde.nix
+    #../../modules/kde.nix
     ../../modules/syspkg.nix
     ../../modules/games.nix
-    #../../modules/nvf.nix
+    ../../modules/hyprland.nix
     ../../modules/virtualisation.nix
     inputs.home-manager.nixosModules.default
   ];
 
   nix = {
-    settings.experimental-features = ["nix-command" "flakes"];
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     # AUTO CLEANUP
     optimise.automatic = true;
-    optimise.dates = ["weekly"];
+    optimise.dates = [ "weekly" ];
   };
 
   networking.hostName = "Voyager";
@@ -97,7 +101,15 @@
     users.john = {
       isNormalUser = true;
       description = "John Iliopoulos";
-      extraGroups = ["networkmanager" "wheel" "video" "audio" "input" "libvirtd" "adbusers"];
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+        "video"
+        "audio"
+        "input"
+        "libvirtd"
+        "adbusers"
+      ];
       subUidRanges = [
         {
           startUid = 100000;
@@ -116,7 +128,7 @@
 
   # Home manager
   home-manager = {
-    extraSpecialArgs = {inherit inputs;};
+    extraSpecialArgs = { inherit inputs; };
     users = {
       "john" = import ./home.nix;
     };
@@ -142,11 +154,11 @@
 
   security.sudo.extraRules = [
     {
-      users = ["john"];
+      users = [ "john" ];
       commands = [
         {
           command = "ALL";
-          options = ["NOPASSWD"]; # "SETENV" # Adding the following could be a good idea
+          options = [ "NOPASSWD" ]; # "SETENV" # Adding the following could be a good idea
         }
       ];
     }

@@ -1,10 +1,7 @@
+{pkgs, self, ...}:
 {
-  pkgs,
-  self,
-  ...
-}: {
-  programs.nix-ld.enable = true;
-  programs.nix-ld.libraries = with pkgs; [
+    programs.nix-ld.enable = true;
+    programs.nix-ld.libraries = with pkgs; [
     alsa-lib
     at-spi2-atk
     at-spi2-core

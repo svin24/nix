@@ -8,8 +8,10 @@
   imports = [
     ../../homemodules/theming.nix
     ../../homemodules/shell.nix
-    ../../homemodules/term.nix
+    ../../homemodules/termutils.nix
     ../../homemodules/helix.nix
+    ../../homemodules/hyprland.nix
+    ../../homemodules/ghostty.nix
   ];
 
   nixpkgs.config.allowUnfree = true;

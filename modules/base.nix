@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   #fonts
   fonts.packages = with pkgs; [
     noto-fonts
@@ -25,7 +26,7 @@
     kdeconnect.enable = true;
     nano.enable = false;
     ssh = {
-      startAgent = true;
+      startAgent = false;
       enableAskPassword = true;
     };
   };

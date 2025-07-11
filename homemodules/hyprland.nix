@@ -2,9 +2,8 @@
 {
   xdg.portal.config = {
     hyprland = {
-      default = [
-        "kde"
-      ];
+      default = [ "hyprland;gtk" ];
+      #"org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
     };
   };
   wayland.windowManager.hyprland = {
@@ -59,6 +58,7 @@
         "mako"
         "waybar"
         "swaybg -m fill -i ~/Nextcloud/Wallpapers/Games/1631190152387.jpg"
+        "dbus-update-activation-environment --all --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
       ];
 
       env = [
@@ -530,6 +530,29 @@
     '';
   };
 
+  programs.bemenu = {
+    enable = true;
+    settings = {
+      center = true;
+      ignorecase = true;
+      fork = true;
+      list = 10;
+      W = 0.3;
+      tf = "#ECEFF4";
+      tb = "#4C566A";
+      fb = "#4C566A";
+      ff = "#ECEFF4";
+      nb = "#2E3440";
+      nf = "#ECEFF4";
+      hb = "#ECEFF4";
+      hf = "#2E3440";
+      ab = "#2E3440";
+      af = "#ECEFF4";
+      cb = "#ECEFF4";
+      fn = "Ubuntu Mono 12";
+    };
+  };
+
   # additional packages
   home.packages = with pkgs; [
     hyprshot
@@ -542,5 +565,7 @@
     lxqt.pavucontrol-qt
     vanilla-dmz
     nsxiv
+    nerd-fonts.ubuntu-mono
+    font-awesome
   ];
 }
