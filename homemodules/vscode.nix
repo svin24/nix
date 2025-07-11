@@ -7,8 +7,7 @@
     nixfmt-rfc-style
   ];
 
-  home.file.".config/code-flags.conf".text = ''
-    --enable-features=UseOzonePlatform
-    --ozone-platform=wayland
+  home.file.".config/environment.d/30-electron-ozone-wayland.conf".text = ''
+    ELECTRON_OZONE_PLATFORM_HINT=auto
   '';
 }

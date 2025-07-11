@@ -3,6 +3,7 @@
   programs.helix = {
     enable = true;
     settings = {
+      theme = "dark_plus";
       editor = {
         line-number = "relative";
         lsp.display-messages = true;

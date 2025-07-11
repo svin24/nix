@@ -12,7 +12,9 @@
     ../../homemodules/termutils.nix
     ../../homemodules/helix.nix
     # ../../homemodules/hyprland.nix
+    #../../homemodules/ghostty.nix
     ../../homemodules/vscode.nix
+    ../../homemodules/konsole.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
