@@ -2,16 +2,16 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   imports = [
-    ../../homemodules/theming.nix
+    #../../homemodules/theming.nix
     ../../homemodules/shell.nix
     ../../homemodules/termutils.nix
     ../../homemodules/helix.nix
-    ../../homemodules/hyprland.nix
-    ../../homemodules/ghostty.nix
+    # ../../homemodules/hyprland.nix
     ../../homemodules/vscode.nix
   ];
 
@@ -21,8 +21,8 @@
     homeDirectory = "/home/john";
     stateVersion = "25.05";
 
-    packages = [];
-    file = {};
+    packages = [ ];
+    file = { };
 
     shellAliases = {
       ll = "ls -l";

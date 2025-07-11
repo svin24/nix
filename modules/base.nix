@@ -29,10 +29,6 @@
     #obs-studio.enable = true;
     kdeconnect.enable = true;
     nano.enable = false;
-    ssh = {
-      startAgent = false;
-      enableAskPassword = true;
-    };
   };
 
   environment.variables = {

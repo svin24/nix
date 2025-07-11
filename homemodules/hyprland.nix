@@ -2,6 +2,8 @@
 {
   imports = [
     ./waybar.nix
+    ./ghostty.nix
+    ./theming.nix
   ];
   xdg.portal.config = {
     hyprland = {
