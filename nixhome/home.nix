@@ -18,7 +18,6 @@
     # other things
     ../homemodules/helix.nix
     ../homemodules/termutils.nix
-    # ../homemodules/hyprland.nix
   ];
   home = {
     username = "john";
