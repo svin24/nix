@@ -70,7 +70,7 @@
         };
         modules = [
           "${self}/nixhome/home.nix"
-          { home.packages = [ nvf.packages.${system}.nvf ]; }
+          #{ home.packages = [ nvf.packages.${system}.nvf ]; }
         ];
       };
     };

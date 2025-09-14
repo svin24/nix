@@ -13,10 +13,9 @@
 
   imports = [
     # Non Nix Home shell configuration
-    ./shell.nix
 
     # other things
-    ../homemodules/helix.nix
+    #../homemodules/helix.nix
     ../homemodules/termutils.nix
   ];
   home = {
