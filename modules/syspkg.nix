@@ -85,17 +85,17 @@ in
       vscodium
       evil-helix
       nixd
-      #clang
-      #gcc
-      #clang-tools
-      #lldb
-      #meson
-      #zig
-      #zls
-      #cargo
-      #rust-analyzer
-      #rustc
-      #deno
+      clang
+      gcc
+      clang-tools
+      lldb
+      meson
+      zig
+      zls
+      cargo
+      rust-analyzer
+      rustc
+      deno
 
       # graphical
       qbittorrent
