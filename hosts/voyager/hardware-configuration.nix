@@ -14,18 +14,18 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/989f930e-7bd1-41ac-bf11-3b285bf08e4c";
+    { device = "/dev/disk/by-uuid/d293b933-b188-4084-8ab2-6a578cc6f019";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/A6D0-B0BE";
+    { device = "/dev/disk/by-uuid/A1A1-D3F7";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/50ad0266-0324-4741-a721-445bedde248e"; }
+    [ { device = "/dev/disk/by-uuid/4749b15b-cd06-48b5-8717-a9010515c55c"; }
     ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

@@ -3,7 +3,8 @@
   pkgs,
   inputs,
   ...
-}: let
+}:
+let
   blenderVersions = [
     # {
     #   version = "3_6";
@@ -16,15 +17,17 @@
   ];
 
   # Function to create a CLI binary and .desktop file for each version
-  mkBlenderPackage = {
-    version,
-    pkg,
-  }: let
-    # Name for the CLI binary (e.g., blender_3_6)
-    cliName = "blender_${version}";
-    # Pretty name for the .desktop file (e.g., Blender 3.6)
-    prettyName = "Blender ${builtins.replaceStrings ["_"] ["."] version}";
-  in
+  mkBlenderPackage =
+    {
+      version,
+      pkg,
+    }:
+    let
+      # Name for the CLI binary (e.g., blender_3_6)
+      cliName = "blender_${version}";
+      # Pretty name for the .desktop file (e.g., Blender 3.6)
+      prettyName = "Blender ${builtins.replaceStrings [ "_" ] [ "." ] version}";
+    in
     pkgs.stdenv.mkDerivation {
       name = cliName;
       # Create the CLI binary
@@ -48,9 +51,11 @@
 
   # Generate all Blender packages
   blenderPackages = map mkBlenderPackage blenderVersions;
-in {
+in
+{
   # global packages
-  environment.systemPackages = with pkgs;
+  environment.systemPackages =
+    with pkgs;
     [
       # terminal
       ffmpeg-full
@@ -77,6 +82,7 @@ in {
       efibootmgr
 
       # programming
+      vscodium
       evil-helix
       nixd
       #clang
@@ -101,7 +107,7 @@ in {
       kdePackages.kdenlive
       mpv
       alejandra
-      stremio
+      #stremio
     ]
     ++ blenderPackages;
 }

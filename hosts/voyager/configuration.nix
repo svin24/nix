@@ -13,7 +13,7 @@
     ../../modules/syspkg.nix
     ../../modules/games.nix
     ../../modules/virtualisation.nix
-    inputs.home-manager.nixosModules.default
+    #inputs.home-manager.nixosModules.default
   ];
 
   nix = {
@@ -126,13 +126,13 @@
   };
 
   # Home manager
-  home-manager = {
-    extraSpecialArgs = { inherit inputs; };
-    users = {
-      "john" = import ./home.nix;
-    };
-    backupFileExtension = "hmbackup";
-  };
+  #home-manager = {
+  #  extraSpecialArgs = { inherit inputs; };
+  #  users = {
+  #    "john" = import ./home.nix;
+  #  };
+  #  backupFileExtension = "hmbackup";
+  #};
 
   environment.shellAliases = {
     #vim = "nvim";

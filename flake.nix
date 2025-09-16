@@ -40,7 +40,7 @@
       commonModules = [
         determinate.nixosModules.default
         #nvf.nixosModules.default
-        home-manager.nixosModules.default
+        #home-manager.nixosModules.default
         aagl.nixosModules.default
         { environment.systemPackages = [ nvf.packages.${system}.nvf ]; }
       ];

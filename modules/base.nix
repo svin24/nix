@@ -29,6 +29,7 @@
     #obs-studio.enable = true;
     kdeconnect.enable = true;
     nano.enable = false;
+    git.enable = true;
   };
 
   environment.variables = {
