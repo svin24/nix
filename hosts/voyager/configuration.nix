@@ -11,7 +11,7 @@
     ../../modules/base.nix
     ../../modules/kde.nix
     ../../modules/syspkg.nix
-    ../../modules/games.nix
+    ../../modules/steam.nix
     ../../modules/virtualisation.nix
     #inputs.home-manager.nixosModules.default
   ];
