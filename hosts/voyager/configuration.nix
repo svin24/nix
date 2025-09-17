@@ -11,9 +11,13 @@
     ../../modules/base.nix
     ../../modules/kde.nix
     ../../modules/syspkg.nix
-    ../../modules/steam.nix
     ../../modules/virtualisation.nix
-    #inputs.home-manager.nixosModules.default
+
+    # Games
+    ../../modules/games/steam.nix
+    ../../modules/games/games.nix
+    ../../modules/games/emu.nix
+    ../../modules/games/wine.nix
   ];
 
   nix = {
