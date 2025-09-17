@@ -1,9 +1,7 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    retroarch-bare
-    retroarch-assets
-
+    retroarch
     #shadps4
   ];
 }
