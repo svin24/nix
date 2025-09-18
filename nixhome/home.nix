@@ -12,11 +12,6 @@
   #};
 
   imports = [
-    # Non Nix Home shell configuration
-
-    # other things
-    #../homemodules/helix.nix
-    ../homemodules/termutils.nix
   ];
   home = {
     username = "john";

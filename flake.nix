@@ -15,7 +15,6 @@
       url = "github:ezKEa/aagl-gtk-on-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    blender-bin.url = "https://flakehub.com/f/edolstra/blender-bin/*.tar.gz";
     fh.url = "https://flakehub.com/f/DeterminateSystems/fh/*.tar.gz";
   };
 
@@ -28,7 +27,6 @@
       home-manager,
       nvf,
       aagl,
-      #blender-bin,
       #fh,
       ...
     }@inputs:
@@ -50,12 +48,11 @@
         hostName: extraModules:
         nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
-          modules =
-            [
-              ./hosts/${hostName}/configuration.nix
-            ]
-            ++ commonModules
-            ++ extraModules;
+          modules = [
+            ./hosts/${hostName}/configuration.nix
+          ]
+          ++ commonModules
+          ++ extraModules;
         };
     in
     {
