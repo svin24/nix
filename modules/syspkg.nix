@@ -84,7 +84,6 @@ in
       # programming
       vscodium
       evil-helix
-      nixd
       clang
       gcc
       clang-tools
@@ -96,6 +95,8 @@ in
       rust-analyzer
       rustc
       deno
+      nil
+      nixpkgs-fmt
 
       # graphical
       qbittorrent
