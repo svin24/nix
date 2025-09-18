@@ -9,6 +9,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/base.nix
+    ../../modules/ssh.nix
     ../../modules/kde.nix
     ../../modules/syspkg.nix
     ../../modules/virtualisation.nix

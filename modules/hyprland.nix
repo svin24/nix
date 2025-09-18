@@ -26,6 +26,19 @@
 
   environment.systemPackages = with pkgs; [
     hyprshot
+    ghostty
+    waybar
+    j4-dmenu-desktop
+    bemenu
+    rofi
+    mako
+    swaybg
+    yazi
+    slurp
+    wl-clipboard
+    brightnessctl
+    playerctl
+    lxqt.pavucontrol-qt
     bluetuith
     vanilla-dmz
   ];
