@@ -11,8 +11,12 @@
     ../../modules/base.nix
     ../../modules/ssh.nix
     ../../modules/kde.nix
-    ../../modules/syspkg.nix
     ../../modules/virtualisation.nix
+
+    # Packages
+    ../../modules/pkgs/terminal.nix
+    ../../modules/pkgs/programming.nix
+    ../../modules/pkgs/graphical.nix
 
     # Games
     ../../modules/games/steam.nix

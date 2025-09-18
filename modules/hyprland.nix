@@ -9,9 +9,7 @@
     hypridle.enable = true;
     greetd.enable = true;
   };
-  services.gnome.gnome-keyring.enable = true;
   services.power-profiles-daemon.enable = true;
-  security.pam.services.greetd.enableGnomeKeyring = true;
 
   programs = {
     hyprland = {
