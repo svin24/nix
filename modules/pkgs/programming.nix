@@ -17,5 +17,7 @@
     deno
     nil
     nixpkgs-fmt
+
+    unityhub
   ];
 }
