@@ -37,6 +37,21 @@ let
     ln -s ${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf \
       $out/share/fonts/truetype/ttf-dejavu/DejaVuSans.ttf
   '';
+  # SteamOS 3.9.7 Return.desktop. This Plasma ships qdbus, not qdbus6.
+  steamosctl = "${pkgs.jovianPackages.steamos-manager}/bin/steamosctl";
+  qdbus = "${pkgs.kdePackages.qttools}/bin/qdbus";
+  gamingReturnIcon = pkgs.runCommand "rogbee-gaming-return-icon" { } ''
+    mkdir -p $out/share/icons/hicolor/scalable/actions
+    cp ${./gaming-return.svg} $out/share/icons/hicolor/scalable/actions/gaming-return.svg
+  '';
+  returnToGamingMode = pkgs.makeDesktopItem {
+    name = "Return";
+    desktopName = "Return to Gaming Mode";
+    exec = "sh -c 'if [[ \"$(${steamosctl} get-default-login-mode)\" == desktop ]]; then ${steamosctl} switch-to-game-mode; else ${qdbus} org.kde.Shutdown /Shutdown org.kde.Shutdown.logout; fi'";
+    icon = "gaming-return";
+    terminal = false;
+    startupNotify = false;
+  };
 in
 {
   nixpkgs.overlays = [
@@ -130,6 +145,23 @@ in
 
   jovian.decky-loader.enable = true;
 
+  # SteamOS keeps Return.desktop on the Plasma desktop and refreshes it at login.
+  systemd.user.services.rogbee-return-to-gaming-mode = {
+    description = "Install the Return to Gaming Mode desktop shortcut";
+    wantedBy = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=KDE";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = pkgs.writeShellScript "rogbee-return-to-gaming-mode" ''
+        desktop_dir="''${XDG_DESKTOP_DIR:-$HOME/Desktop}"
+        mkdir -p "$desktop_dir"
+        install -m 0755 ${returnToGamingMode}/share/applications/Return.desktop \
+          "$desktop_dir/Return.desktop"
+      '';
+    };
+  };
+
   # Steam's keyboard opens through the running client. Start Steam in Plasma too.
   systemd.user.services.rogbee-steam-desktop = {
     description = "Start Steam in Plasma desktop mode";
@@ -153,6 +185,8 @@ in
     pkgs.prismlauncher
     inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.helium
     inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
+    gamingReturnIcon
+    returnToGamingMode
   ]
   ++ (with pkgs; [
     git
