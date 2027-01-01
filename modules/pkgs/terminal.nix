@@ -1,0 +1,30 @@
+{ pkgs, ... }:
+{
+  environment.systemPackages = with pkgs; [
+    ffmpeg-full
+    yt-dlp
+    cachix
+    gh
+    wget
+    tree
+    psmisc
+    usbutils
+    htop
+    tmux
+    pciutils
+    lshw
+    unzip
+    unrar
+    p7zip
+    fh
+    efibootmgr
+    android-tools
+    ripgrep
+    fd
+    jq
+    zip
+    rar
+    wl-clipboard
+    xclip
+  ];
+}
