@@ -91,6 +91,27 @@ in
 
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = lib.mkForce false;
+
+  # Handheld with no password prompt. [$i] keeps the user config from
+  # turning the lock screen back on.
+  environment.etc."xdg/kscreenlockerrc".text = ''
+    [Daemon][$i]
+    Autolock=false
+    Lock=false
+    LockOnResume=false
+    LockOnStart=false
+    RequirePassword=false
+  '';
+  environment.etc."xdg/powerdevilrc".text = ''
+    [AC][Display][$i]
+    LockBeforeTurnOffDisplay=false
+
+    [Battery][Display][$i]
+    LockBeforeTurnOffDisplay=false
+
+    [LowBattery][Display][$i]
+    LockBeforeTurnOffDisplay=false
+  '';
   programs.kde-pim.enable = false;
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     elisa
@@ -132,7 +153,6 @@ in
     pkgs.prismlauncher
     inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.helium
     inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.recomplauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
   ]
   ++ (with pkgs; [
     git

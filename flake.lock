@@ -445,26 +445,6 @@
         "type": "github"
       }
     },
-    "recomplauncher": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798803356,
-        "narHash": "sha256-Ev2vL8K3Cprp1UqGWd1aTAhexhQRQqpHNhSWtPtL04U=",
-        "owner": "elripalda",
-        "repo": "RecompLauncher",
-        "rev": "b962ef29238d4f3676bf804cdae7dba4295eedb8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "elripalda",
-        "repo": "RecompLauncher",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "autolith": "autolith",
@@ -476,7 +456,6 @@
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_5",
-        "recomplauncher": "recomplauncher",
         "socialstats": "socialstats",
         "svin-nvim": "svin-nvim"
       }

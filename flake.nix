@@ -59,11 +59,6 @@
       url = "github:JPyke3/hytale-launcher-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    recomplauncher = {
-      url = "github:elripalda/RecompLauncher";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
