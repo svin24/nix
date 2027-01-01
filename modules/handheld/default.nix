@@ -11,27 +11,6 @@
 let
   user = "john";
   steamImModules = pkgs.callPackage ../../pkgs/steam-im-modules.nix { };
-  prismlauncher = pkgs.prismlauncher.override {
-    jdks = with pkgs; [
-      jdk8
-      jdk11
-      jdk17
-      jdk21
-      jdk23
-      jdk24
-      jdk25
-      jdk27
-      temurin-bin-8
-      temurin-bin-11
-      temurin-bin-17
-      temurin-bin-21
-      temurin-bin-23
-      temurin-bin-24
-      temurin-bin-25
-      temurin-bin-26
-      temurin-bin-27
-    ];
-  };
   # Steam draws variable CJK fonts as empty boxes, and it looks for the
   # static files at the SteamOS and Debian font paths.
   steamFonts = with pkgs; [
@@ -150,7 +129,7 @@ in
   # Ask GTK and Qt 5 apps to open the Steam keyboard for text fields.
   environment.systemPackages = [
     steamImModules
-    prismlauncher
+    pkgs.prismlauncher
     inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.helium
     inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.recomplauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
