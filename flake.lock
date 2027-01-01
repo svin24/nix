@@ -160,6 +160,26 @@
         "type": "github"
       }
     },
+    "helium": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797604894,
+        "narHash": "sha256-gfy0WLkhKqyWZ35ar75zTik7xpjmbXxo1ZGZ1Xa2Rjk=",
+        "owner": "oxcl",
+        "repo": "nix-flake-helium-browser",
+        "rev": "9db24f88937943a467cf628b225264df0947555b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxcl",
+        "repo": "nix-flake-helium-browser",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -177,6 +197,26 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "hytale-launcher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797530525,
+        "narHash": "sha256-nSf4V1TMETmsq51mHFYosUcd4kkznGbP8/kghSLsmmM=",
+        "owner": "JPyke3",
+        "repo": "hytale-launcher-nix",
+        "rev": "8d2376d0e29d8bf247b7c9f01ef6fee034b095c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JPyke3",
+        "repo": "hytale-launcher-nix",
         "type": "github"
       }
     },
@@ -405,15 +445,38 @@
         "type": "github"
       }
     },
+    "recomplauncher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798803356,
+        "narHash": "sha256-Ev2vL8K3Cprp1UqGWd1aTAhexhQRQqpHNhSWtPtL04U=",
+        "owner": "elripalda",
+        "repo": "RecompLauncher",
+        "rev": "b962ef29238d4f3676bf804cdae7dba4295eedb8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "elripalda",
+        "repo": "RecompLauncher",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "autolith": "autolith",
+        "helium": "helium",
         "home-manager": "home-manager",
+        "hytale-launcher": "hytale-launcher",
         "jovian": "jovian",
         "ncro": "ncro",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_5",
+        "recomplauncher": "recomplauncher",
         "socialstats": "socialstats",
         "svin-nvim": "svin-nvim"
       }

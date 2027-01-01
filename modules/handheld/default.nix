@@ -2,6 +2,7 @@
 # Handheld Daemon for the controller and TDP. Jovian owns SDDM when
 # autoStart is on, so this module does not enable Plasma Login Manager.
 {
+  config,
   lib,
   pkgs,
   inputs,
@@ -9,6 +10,54 @@
 }:
 let
   user = "john";
+  steamImModules = pkgs.callPackage ../../pkgs/steam-im-modules.nix { };
+  prismlauncher = pkgs.prismlauncher.override {
+    jdks = with pkgs; [
+      jdk8
+      jdk11
+      jdk17
+      jdk21
+      jdk23
+      jdk24
+      jdk25
+      jdk27
+      temurin-bin-8
+      temurin-bin-11
+      temurin-bin-17
+      temurin-bin-21
+      temurin-bin-23
+      temurin-bin-24
+      temurin-bin-25
+      temurin-bin-26
+      temurin-bin-27
+    ];
+  };
+  # Steam draws variable CJK fonts as empty boxes, and it looks for the
+  # static files at the SteamOS and Debian font paths.
+  steamFonts = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans-static
+    noto-fonts-cjk-serif-static
+    noto-fonts-color-emoji
+    dejavu_fonts
+    liberation_ttf
+    freefont_ttf
+    unifont
+    gyre-fonts
+    hack-font
+  ];
+  steamFontPaths = pkgs.runCommand "rogbee-steam-font-paths" { } ''
+    mkdir -p \
+      $out/share/fonts/noto-cjk \
+      $out/share/fonts/opentype/noto \
+      $out/share/fonts/truetype/ttf-dejavu
+    ln -s ${pkgs.noto-fonts-cjk-sans-static}/share/fonts/opentype/noto-cjk/NotoSansCJK-Regular.ttc \
+      $out/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+    ln -s ${pkgs.noto-fonts-cjk-sans-static}/share/fonts/opentype/noto-cjk/NotoSansCJK-Regular.ttc \
+      $out/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+    ln -s ${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf \
+      $out/share/fonts/truetype/ttf-dejavu/DejaVuSans.ttf
+  '';
 in
 {
   nixpkgs.overlays = [
@@ -36,6 +85,7 @@ in
 
   networking.hostName = "rogbee";
   networking.networkmanager.enable = true;
+  services.openssh.enable = true;
 
   time.timeZone = "Europe/Athens";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -69,12 +119,59 @@ in
     plasma-browser-integration
   ];
 
+  fonts.packages = steamFonts;
+
   jovian.steam = {
     enable = true;
     autoStart = true;
     inherit user;
     desktopSession = "plasma";
   };
+
+  jovian.decky-loader.enable = true;
+
+  # Steam's keyboard opens through the running client. Start Steam in Plasma too.
+  systemd.user.services.rogbee-steam-desktop = {
+    description = "Start Steam in Plasma desktop mode";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=KDE";
+    serviceConfig = {
+      ExecStartPre = "${pkgs.writeShellScript "rogbee-steam-cef" ''
+        mkdir -p "$HOME/.local/share/Steam"
+        touch "$HOME/.local/share/Steam/.cef-enable-remote-debugging"
+      ''}";
+      ExecStart = "${config.programs.steam.package}/bin/steam";
+      Restart = "on-failure";
+    };
+  };
+
+  # Ask GTK and Qt 5 apps to open the Steam keyboard for text fields.
+  environment.systemPackages = [
+    steamImModules
+    prismlauncher
+    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.helium
+    inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.recomplauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ]
+  ++ (with pkgs; [
+    git
+    wget
+    pciutils
+    usbutils
+  ]);
+  environment.sessionVariables = {
+    GTK_IM_MODULE = "steam";
+    QT_IM_MODULE = "steam";
+  };
+  environment.variables.QT_PLUGIN_PATH = [
+    "${steamImModules}/${pkgs.qt5.qtbase.qtPluginPrefix}"
+  ];
+
+  # Keep the variable CJK fonts out of Steam. They stay available to the
+  # rest of the system through the NixOS default font set.
+  programs.steam.fontPackages = steamFonts ++ [ steamFontPaths ];
 
   # Jovian turns InputPlumber on for steamos-manager. HHD needs the
   # controller instead, so force InputPlumber and the other TDP daemons off.
@@ -154,13 +251,6 @@ in
     after = [ "rogbee-flake-update.service" ];
     wants = [ "rogbee-flake-update.service" ];
   };
-
-  environment.systemPackages = with pkgs; [
-    git
-    wget
-    pciutils
-    usbutils
-  ];
 
   system.stateVersion = "25.05";
 }

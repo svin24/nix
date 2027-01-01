@@ -4,6 +4,7 @@
 #   sudo rogbee-install
 {
   config,
+  inputs,
   lib,
   modulesPath,
   pkgs,
@@ -53,16 +54,23 @@ in
     (modulesPath + "/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix")
   ];
 
-  # The live installer uses the stock latest kernel. The installed rogbee
-  # system uses the CachyOS handheld kernel. ZFS is broken on this nixpkgs
-  # and the Ally install does not need it.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # Same handheld kernel as the installed rogbee system, so the live ISO
+  # sees the Ally Wi-Fi, Bluetooth, and controller hardware.
+  nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+  boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-deckify;
+  # ZFS is broken on this nixpkgs and the Ally install does not need it.
   boot.supportedFilesystems.zfs = lib.mkForce false;
 
   nixpkgs.hostPlatform = "x86_64-linux";
   networking.hostName = "rogbee-installer";
   networking.networkmanager.enable = true;
-  networking.wireless.enable = lib.mkForce false;
+  # NetworkManager needs the D-Bus wpa_supplicant service for Wi-Fi.
+  # Forcing wireless off removes that service and leaves wlp6s0 unavailable.
+
+  # The Ally Bluetooth radio is the MT7922 USB device 0489:e0f5.
+  # The stock graphical installer leaves Bluetooth off.
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
 
   nix.settings = {
     experimental-features = [
