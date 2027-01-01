@@ -44,10 +44,19 @@ let
     mkdir -p $out/share/icons/hicolor/scalable/actions
     cp ${./gaming-return.svg} $out/share/icons/hicolor/scalable/actions/gaming-return.svg
   '';
+  # desktop-file-validate rejects the SteamOS shell quoting in Exec, so the
+  # same switch logic lives in a script the launcher calls.
+  returnToGamingModeScript = pkgs.writeShellScript "return-to-gaming-mode" ''
+    if [[ "$(${steamosctl} get-default-login-mode)" == desktop ]]; then
+      exec ${steamosctl} switch-to-game-mode
+    else
+      exec ${qdbus} org.kde.Shutdown /Shutdown org.kde.Shutdown.logout
+    fi
+  '';
   returnToGamingMode = pkgs.makeDesktopItem {
     name = "Return";
     desktopName = "Return to Gaming Mode";
-    exec = "sh -c 'if [[ \"$(${steamosctl} get-default-login-mode)\" == desktop ]]; then ${steamosctl} switch-to-game-mode; else ${qdbus} org.kde.Shutdown /Shutdown org.kde.Shutdown.logout; fi'";
+    exec = "${returnToGamingModeScript}";
     icon = "gaming-return";
     terminal = false;
     startupNotify = false;
