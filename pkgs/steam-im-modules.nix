@@ -27,6 +27,7 @@ stdenv.mkDerivation {
     cmake
     kdePackages.extra-cmake-modules
     pkg-config
+    qt5.wrapQtAppsHook
   ];
 
   buildInputs = [
