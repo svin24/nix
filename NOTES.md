@@ -18,6 +18,16 @@ On an installed NixOS host, `ncro` is the only substituter and those caches are 
 
 On Fedora Home Manager, the `ncro` user service must store its route database under `~/.local/state/ncro`. The default `/var/lib/ncro` is not writable by the user service. On Orion, `127.0.0.1:8080` is Melissa's UI, so the Home Manager service listens on `127.0.0.1:8180` and Nix substituters point there. NixOS hosts keep ncro on `8080`.
 
+## Installed rogbee flake
+
+The Ally keeps only `/etc/nixos/flake.nix`, `/etc/nixos/flake.lock`, and `/etc/nixos/hardware-configuration.nix`. The flake input is `github:svin24/nix`, and the system is `nixosModules.rogbee` plus that hardware file.
+
+`rogbee-install` on the installer ISO writes those files. Do not use Calamares for this install: it writes a stock `configuration.nix`.
+
+The 3-day update runs `nix flake update nix-config --flake /etc/nixos`, then `nixos-upgrade`. Pushing `master` is enough to change the installed system. Do not edit files on the Ally for ordinary updates.
+
+Push this layout before building the installer ISO. The public `master` must already export `nixosModules.rogbee`, or `rogbee-install` will lock a revision that cannot build the handheld.
+
 ## Handheld Daemon package name
 
 `rogbee` enables `services.handheld-daemon`. On the current nixpkgs pin, that package does not build.

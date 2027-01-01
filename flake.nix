@@ -110,10 +110,8 @@
             root = self;
           };
           modules = [
-            { nixpkgs.config.allowUnfree = true; }
+            self.nixosModules.rogbee
             ./hosts/rogbee/configuration.nix
-            ./modules/handheld
-            ./modules/ncro.nix
           ];
         };
         rogbee-vm = nixpkgs.lib.nixosSystem {
@@ -122,10 +120,8 @@
             root = self;
           };
           modules = [
-            { nixpkgs.config.allowUnfree = true; }
+            self.nixosModules.rogbee
             ./hosts/rogbee/configuration.nix
-            ./modules/handheld
-            ./modules/ncro.nix
             ./hosts/rogbee/vm.nix
           ];
         };
@@ -137,6 +133,8 @@
           modules = [ ./hosts/rogbee-installer/configuration.nix ];
         };
       };
+
+      nixosModules.rogbee = ./modules/rogbee.nix;
 
       homeConfigurations = {
         "john@Orion" = mkHome [ ./hosts/Orion/home.nix ];

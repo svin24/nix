@@ -121,8 +121,8 @@ in
   };
 
   # Calendar approximation of every 3 days. A missed run fires on the next boot.
-  # The flake lives at /etc/nixos after install. nixos-upgrade does not refresh
-  # flake.lock, so the oneshot below updates inputs first.
+  # /etc/nixos only points at github:svin24/nix. The oneshot below pulls that
+  # flake; nixos-upgrade then rebuilds. No files on the device are edited.
   system.autoUpgrade = {
     enable = true;
     flake = "/etc/nixos#rogbee";
@@ -137,7 +137,7 @@ in
     wants = [ "network-online.target" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.nix}/bin/nix flake update --flake /etc/nixos";
+      ExecStart = "${pkgs.nix}/bin/nix flake update nix-config --flake /etc/nixos";
     };
   };
 
